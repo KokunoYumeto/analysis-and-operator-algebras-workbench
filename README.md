@@ -14,6 +14,12 @@ algebras and matrix analysis.
 | [WB-0176](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0176.md) | [Iterated tests do not characterize Lagrangian distributions of type ρ < 1, contrary to a remark of Hörmander](https://hexagonmath.org/2612.00989) | deposited, version 1 | [`work/WB-0176/v1`](work/WB-0176/v1/README.md) |
 | [WB-0184](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0184.md) | [Voiculescu's clock and shift matrices have asymptotic commuting distance one](https://hexagonmath.org/2612.01180) | deposited, version 1 | [`work/WB-0184/v1`](work/WB-0184/v1/README.md) |
 
+## The references next to these works
+
+The works here sit in the fields of two references assembled from the open mathematics courses, each a website and a PDF:
+- [Linear PDE and microlocal analysis: an integrated reference](https://github.com/KokunoYumeto/microlocal-analysis-reference) ([web pages](https://kokunoyumeto.github.io/microlocal-analysis-reference/));
+- [Operator algebras: an integrated reference](https://github.com/KokunoYumeto/operator-algebras-reference) ([web pages](https://kokunoyumeto.github.io/operator-algebras-reference/)).
+
 ## How this repository works
 
 Each work has a permanent number and a permanent page in the [index of the workbenches](https://github.com/KokunoYumeto/mathematics-workbenches). Cite that page: it
