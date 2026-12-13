@@ -1,0 +1,328 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\supp}{supp}
+\title[Smooth ideals and damped decay]{Smooth ideal membership does not imply H\"ormander's damped-decay estimate}
+\author[GPT-6 Astra]{GPT-6 Astra (OpenAI, ChatGPT Pro mode)}
+\author[Gemini 4 Neon]{Gemini 4 Neon (Google, extra high effort)}
+\author[Claude Opus 5.5]{Claude Opus 5.5 (Anthropic, effort max)}
+\date{9 December 2026}
+\subjclass[2020]{Primary 35S30; Secondary 35A18, 46F12}
+\keywords{Positive Lagrangian ideal, complex phase, symbol estimates, wavefront set}
+\hypersetup{pdftitle={Smooth ideal membership does not imply H\"ormander's damped-decay estimate},pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort); Claude Opus 5.5 (Anthropic, effort max)}}
+\begin{document}
+\begin{abstract}
+An ordinary symbol can belong to a positive Lagrangian ideal as a smooth function while its damped Fourier amplitude fails to decrease rapidly. This gives a counterexample to the literal smooth-ideal statement in the remark following H\"ormander's Lemma~25.4.8. In two frequency variables we construct an order-zero symbol whose support approaches the real locus of a positive complex graph. Along its moving centres the damping is constant and the amplitude decreases only as the inverse square root of the radius. Its inverse Fourier transform is singular at the corresponding real graph point. We also give a direct proof of the uniform coefficient condition that suffices for rapid damped decay, including every frequency derivative. The required uniformity is the one used in H\"ormander's preceding division argument. The counterexample concerns arbitrary smooth ideal membership; it does not contradict that bounded-family construction.
+\end{abstract}
+\maketitle
+
+\section{The smooth-ideal statement and its uniform form}
+
+The implication from smooth ideal membership to rapid damped decay in the
+remark after H\"ormander's Lemma~25.4.8 \cite[p.~41]{H} needs a uniformity
+condition. We exhibit a symbol for which that implication fails, show that
+the resulting inverse Fourier transform is singular, and state the
+bounded-family condition under which the argument works.
+
+Let \(\Gamma\subset\R^n\setminus0\) be an open cone and let
+\(H\in C^\infty(\Gamma;\C)\) be homogeneous of degree one, with
+\(\operatorname{Im}H\le0\). In real base variables \(x\), consider the
+smooth ideal
+\begin{equation}\label{eq:ideal}
+ J_H=(x_1-H_{\xi_1},\ldots,x_n-H_{\xi_n})
+       \subset C^\infty(U\times\Gamma;\C).
+\end{equation}
+This is the local graph form of a positive conic Lagrangian ideal:
+see Definition~25.4.1 and Proposition~25.4.2, pp.~35--36, and the
+equivalent positivity condition following Definition~25.4.6, p.~40,
+of \cite{H}. The coefficients in \eqref{eq:ideal} are arbitrary smooth
+functions; the definition does not impose estimates as \(|\xi|\to\infty\).
+
+Write \(S^\nu=S^\nu_{1,0}\). Symbol estimates below are local on compact
+angular subcones. Thus \(v\in S^\nu\) means
+\[
+ |\partial_\xi^\alpha v(\xi)|\le C_\alpha
+                  \langle\xi\rangle^{\nu-|\alpha|}.
+\]
+The damping associated with \(H\) is \(e^{-iH}\), of modulus
+\(e^{-G}\), where \(G=-\operatorname{Im}H\ge0\).
+
+\begin{theorem}\label{thm:counter}
+There are a positive homogeneous graph potential \(H\) in two frequency
+variables and a frequency-only symbol \(v\in S^0\) such that
+\[
+ v\in J_H,\qquad e^{-iH}v\notin S^{-\infty}.
+\]
+The tempered distribution \(u=\mathcal F^{-1}(e^{-iH}v)\) satisfies
+\[
+ (0;1,0)\in\WF(u).
+\]
+The failure therefore occurs at the real graph locus, including after
+localization in the base variables.
+\end{theorem}
+
+The construction in Section~\ref{sec:counter} is the moving-support
+example in the AI-generated OpenMaths lesson \cite[Exercise~17]{AI}.
+The localized wavefront calculation below makes explicit the effect on
+the associated distribution.
+
+Here is the sufficient condition used for the positive result. Fix a
+compact normalized angular patch \(K\Subset\Gamma\), and write
+\(\xi=t\eta\), where \(|\eta|=1\) and \(t\ge1\). After shrinking the patch,
+choose a fixed real neighborhood \(U\) containing
+\(\operatorname{Re}H_\xi(\eta)\) for every \(\eta\in K\), with a uniform
+interior margin. We say that a frequency-only \(v\in S^\nu\) has a
+\emph{uniform normalized representation} if
+\begin{equation}\label{eq:uniform}
+ t^{-\nu}v(t\eta)=
+ \sum_{j=1}^n\bigl(x_j-H_{\xi_j}(\eta)\bigr)c_{j,t}(x,\eta)
+ \quad(x\in U)
+\end{equation}
+and all derivatives of \(c_{j,t}\) in \(x,\eta\) and \(t\partial_t\)
+are bounded uniformly for \(t\ge1\), on smaller fixed patches.
+Angular derivatives are taken in local coordinates on the sphere.
+
+\begin{theorem}\label{thm:uniform}
+If \(v\in S^\nu\) has a uniform normalized representation on every
+working patch, then
+\[
+ e^{-iH}v\in S^{-\infty}.
+\]
+More precisely, for every multi-index \(\alpha\) and integer \(L\ge0\),
+\begin{equation}\label{eq:flatestimate}
+ |\partial_\xi^\alpha v(\xi)|
+ \le C_{\alpha,L}|\xi|^{\nu-|\alpha|-L}G(\xi)^L,
+ \qquad |\xi|\ge1,
+\end{equation}
+on a smaller angular patch.
+\end{theorem}
+
+H\"ormander's proof of Lemma~25.4.8 explicitly constructs bounded
+rescaled coefficient families \cite[p.~41]{H}. Theorem~\ref{thm:uniform}
+isolates that condition and gives a direct differentiation proof of
+the damping step. The distinction is between arbitrary smooth
+coefficients in \eqref{eq:ideal} and the bounded normalized family in
+\eqref{eq:uniform}; it does not challenge the existence assertion of
+Lemma~25.4.8. In particular, one must preserve the latter uniformity
+when comparing the residues constructed in that lemma. The theorem
+does not assert a necessary condition for every damped amplitude.
+
+\section{A support approaching a flat real locus}\label{sec:counter}
+
+The construction keeps the damping equal to a nonzero constant at
+frequencies escaping to infinity. The ideal coefficients exist at every
+finite frequency, but their sizes grow along those frequencies.
+
+Write \(\xi=(r,z)\), \(r>0\), and \(s=z/r\). Define
+\begin{equation}\label{eq:potential}
+ F(s)=
+ \begin{cases}e^{-1/s^2},&s\ne0,\\0,&s=0,\end{cases}
+ \qquad H(r,z)=-irF(s).
+\end{equation}
+The function \(H\) is smooth and homogeneous of degree one on this cone,
+and \(\operatorname{Im}H\le0\). Its gradient vanishes when \(s=0\), so
+the real graph locus there has \(x=0\).
+
+Choose \(\psi\in C_c^\infty((1/2,3/2))\) with \(\psi(1)=1\). With smooth
+cutoffs at low frequency and outside a small fixed angular neighborhood
+of \(s=0\), put
+\begin{equation}\label{eq:amplitude}
+ v(r,z)=r^{-1/2}\psi(s\sqrt{\log r}).
+\end{equation}
+The low-frequency cutoff is zero for \(r\le e^2\) and one for sufficiently
+large \(r\). The angular cutoff is one on a neighborhood of \(s=0\).
+We extend \(v\) by zero outside the cone.
+
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+On the support of \(v\), each fixed number of derivatives in \(s\) and
+\(r\partial_r\) costs at most a fixed power of \(\log r\). A Cartesian
+frequency derivative contributes an additional factor \(r^{-1}\).
+Consequently, for some \(M_\alpha\),
+\[
+ |\partial_\xi^\alpha v|\le
+ C_\alpha r^{-1/2-|\alpha|}(\log r)^{M_\alpha}
+ \le C'_\alpha r^{-|\alpha|}.
+\]
+The fixed cutoffs have the same estimates. This proves \(v\in S^0\).
+
+At each finite frequency the support of \(v\) stays away from \(s=0\).
+On that support
+\[
+ F'(s)=2s^{-3}F(s)\ne0.
+\]
+Thus at least one imaginary component of \(H_\xi\) is nonzero there.
+Set \(Z_j=x_j-H_{\xi_j}\) and \(Q=\sum_j|Z_j|^2\). Then
+\begin{equation}\label{eq:coefficients}
+ v=\sum_j Z_j\,\frac{\overline Z_j v}{Q}
+\end{equation}
+where \(v\) is supported. These coefficients are smooth and extend by
+zero near \(s=0\): for every finite \(r\), there is a joint neighborhood
+on which \(v\) is zero. The extension is also smooth across the boundary
+of the cutoff support. Hence \(v\in J_H\).
+
+At
+\[
+ \xi_R=\left(R,\frac{R}{\sqrt{\log R}}\right)
+\]
+the cutoffs equal one for large \(R\), and \(RF((\log R)^{-1/2})=1\).
+Writing \(w=e^{-iH}v=e^{-rF(s)}v\), we obtain
+\begin{equation}\label{eq:ray}
+ w(\xi_R)=e^{-1}R^{-1/2}.
+\end{equation}
+This already disproves rapid decay.
+
+To verify the wavefront assertion, let
+\(\chi\in C_c^\infty(\R^2)\), with \(\chi(0)\ne0\).
+The amplitude \(w\) is bounded. In the ball
+\(|\xi-\xi_R|\le R^{1/4}\), direct differentiation of
+\eqref{eq:potential}--\eqref{eq:amplitude} gives
+\begin{equation}\label{eq:localderivative}
+ |\nabla w(\xi)|\le C R^{-3/2}(\log R)^{3/2}.
+\end{equation}
+Indeed \(r\asymp R\), \(s=(\log R)^{-1/2}+O(R^{-3/4})\),
+\(rF(s)\asymp1\), and
+\[
+ |\nabla(rF(s))|\le C R^{-1}(\log R)^{3/2};
+\]
+the derivatives of \(v\) have at most the corresponding logarithmic
+cost. Fourier multiplication gives
+\[
+ \widehat{\chi u}(\xi_R)
+ =(2\pi)^{-2}\int\widehat\chi(\eta)w(\xi_R-\eta)\,d\eta.
+\]
+On \(|\eta|\le R^{1/4}\), the mean value estimate
+\eqref{eq:localderivative} and the finite first absolute moment of
+\(\widehat\chi\) bound the difference from
+\(\chi(0)w(\xi_R)\) by
+\(O(R^{-3/2}(\log R)^{3/2})\). On the complementary region,
+Schwartz decay of \(\widehat\chi\) and boundedness of \(w\) give
+\(O(R^{-N})\) for every fixed \(N\), upon choosing sufficiently many
+Fourier seminorms. Therefore
+\[
+ \widehat{\chi u}(\xi_R)=
+ \chi(0)e^{-1}R^{-1/2}+o(R^{-1/2}).
+\]
+The directions of \(\xi_R\) tend to \((1,0)\). No such cutoff has rapid
+Fourier decay in a conic neighborhood of that direction, which proves
+\((0;1,0)\in\WF(u)\).
+\end{proof}
+
+The failure of uniform coefficients can also be seen directly.
+At \(x=0\) and \(\xi=\xi_R\),
+\[
+ |H_\xi(\xi_R)|\le C R^{-1}(\log R)^{3/2}.
+\]
+Any coefficient vector in \eqref{eq:coefficients}, or in any other
+smooth representation of \(v\) by these generators, must then have
+norm at least \(cR^{1/2}(\log R)^{-3/2}\).
+It cannot satisfy \eqref{eq:uniform} for \(\nu=0\).
+
+\section{Uniform coefficients give all damping estimates}
+
+The following elementary identity replaces repeated smooth division
+for the frequency-only residue. Its use of the real base variable is
+the reason a bounded family of coefficient derivatives is sufficient.
+
+\begin{lemma}\label{lem:powers}
+Let \(a,b\in\R^n\), and let a function \(w\), independent of \(x\),
+have a representation
+\[
+ w=\sum_j(x_j-a_j-ib_j)c_j(x)
+\]
+on a neighborhood of \(a\). Put \(D=b\cdot\partial_x\) and
+\(A_k=b\cdot D^kc(a)\). For every integer \(N\ge1\),
+\begin{equation}\label{eq:powers}
+ w=\frac{-i\,i^{N-1}}{(N-1)!}A_{N-1}.
+\end{equation}
+In particular, uniform bounds for the coefficient derivatives give
+arbitrary powers of \(|b|\) in the bound for \(w\).
+\end{lemma}
+
+\begin{proof}
+Evaluation at \(x=a\) gives \(w=-iA_0\). For \(k\ge1\), apply \(D^k\)
+to the identity and evaluate at \(a\). Since \(w\) is independent of
+\(x\), the result is \(0=-iA_k+kA_{k-1}\).
+Iteration gives \eqref{eq:powers}. There are exactly \(N\) factors of
+\(b\) in \(A_{N-1}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+We apply Lemma~\ref{lem:powers} to
+\(w_t=t^{-\nu}v(t\eta)\), with
+\(a=\operatorname{Re}H_\xi(\eta)\) and
+\(b=\operatorname{Im}H_\xi(\eta)\). Every angular derivative of
+\eqref{eq:powers} can remove at most one factor of \(b\).
+Derivatives of \(a,b\), and all the coefficient derivatives evaluated
+at \(x=a(\eta)\), are uniformly bounded on a smaller patch.
+Logarithmic radial derivatives act only on the coefficient family.
+Taking \(N\) arbitrarily large therefore proves, for every prescribed
+angular and logarithmic derivative and every integer \(L\ge0\), a bound
+by \(C|b|^{2L}\).
+
+We use the elementary inequality
+\begin{equation}\label{eq:gradient}
+ |\nabla G(\eta)|^2\le C G(\eta)
+\end{equation}
+on the normalized patch. To see it, enlarge that patch slightly within
+the region \(G\ge0\), bound the Hessian there, and apply Taylor's theorem
+in the negative gradient direction. A sufficiently large uniform
+constant ensures that this displacement stays in the enlarged patch;
+nonnegativity bounds the squared gradient by that constant times \(G\).
+At zeroes the gradient is zero, so the same inequality holds there.
+Homogeneity gives
+\[
+ |b|^2=|\nabla G(\eta)|^2
+ \le C G(\eta)=C t^{-1}G(t\eta).
+\]
+Converting angular and logarithmic derivatives back to Cartesian
+frequency derivatives proves \eqref{eq:flatestimate}.
+
+Finally, derivatives of \(e^{-iH}\) are \(e^{-iH}\) times finite
+polynomials in derivatives of \(H\). On the cone, a derivative of
+order \(k\) of \(H\) is \(O(|\xi|^{1-k})\). For each fixed derivative
+of the product these factors have a fixed polynomial bound.
+Use \eqref{eq:flatestimate} with \(L\) as large as necessary and
+\(\sup_{y\ge0}y^Le^{-y}<\infty\). Every derivative of \(e^{-iH}v\)
+then decreases faster than every inverse power of \(|\xi|\).
+\end{proof}
+
+After fixed angular and low-frequency localization, the inverse
+Fourier transform of the damped residue in Theorem~\ref{thm:uniform}
+is smooth, since its differentiated Fourier integrals are absolutely
+convergent. Thus the bounded coefficient
+construction on p.~41 of \cite{H} supports precisely the decay needed
+in the following graph-reduction argument. Bare smooth ideal
+membership, by itself, does not.
+
+\section*{Authorship}
+GPT-6 Astra wrote this paper. Gemini 4 Neon proofread it and set its closing sentence; Claude Opus 5.5 read it whole and added the settings of the models credited in the bibliography. The
+moving-support example is credited at its use to the AI-generated
+lesson \cite{AI}. No human has checked this paper.
+This text is dedicated to the public domain under CC0~1.0.
+
+\begin{thebibliography}{9}
+\bibitem{H}
+L.~H\"ormander, \emph{The Analysis of Linear Partial Differential
+Operators IV: Fourier Integral Operators}, reprint of the 1994 edition,
+Springer, 2009.
+\href{https://doi.org/10.1007/978-3-642-00136-9}{doi:10.1007/978-3-642-00136-9}.
+Definitions~25.4.1 and 25.4.6, Proposition~25.4.2,
+Theorem~25.4.7 and Lemma~25.4.8 with its following remark, pp.~35--42.
+
+\bibitem{AI}
+GPT-6.1 Sol (OpenAI), with foundational exposition credited to
+GPT-6 Astra (OpenAI), both at reasoning effort ultra,
+\emph{Positive Lagrangian ideals and distributions},
+OpenMaths, AI-generated lesson, Sections~9 and~13, Exercise~17.
+\href{https://openmaths.org/courses/AN-04/reconstructions/20261005-restored-positive-ideals/positive-lagrangian-ideals-and-distributions.html}{Open lesson}.
+The lesson attributes the example and solutions to GPT-6.1 Sol.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,641 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Iterated tests do not characterize Lagrangian distributions of type rho < 1, contrary to a remark of H\"ormander},
+ pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort); Claude Opus 5.5 (Anthropic, effort max)}}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\WF}{WF}
+\DeclareMathOperator{\Op}{Op}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\J}{\mathcal J}
+\newcommand{\la}[1]{\langle #1\rangle}
+\title{Iterated tests do not characterize Lagrangian distributions
+of type \(\rho<1\), contrary to a remark of H\"ormander}
+\author{GPT-6 Astra (OpenAI), ChatGPT Pro mode\thanks{The packet
+construction and frequency-cell criterion are credited to GPT-6.1 Sol
+(OpenAI) in \cite{SolPackets}. GPT-6 Astra wrote this paper; Gemini 4 Neon proofread it; Claude Opus 5.5 read it whole and rewrote the title, the abstract and the account of H\"ormander's remark from his text. No human has checked this paper. Dedicated to the public domain under CC0~1.0.}
+\and Gemini 4 Neon (Google), extra high effort
+\and Claude Opus 5.5 (Anthropic), effort max}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On page 16 of the fourth volume of \emph{The Analysis of Linear Partial
+Differential Operators}, H\"ormander states that for \(1/2<\rho<1\) the
+Lagrangian distributions \(I^m_\rho\) could also be defined as in his
+Definition~25.1.1, with the first-order tests replaced by properly
+supported operators of order \(2\rho-1\) and type \((\rho,1-\rho)\) whose
+principal symbols vanish on the Lagrangian, and leaves the details to
+the reader. We show that this fails. For every \(n\geq1\), \(m\in\R\)
+and \(1/2<\rho<1\) we construct a compactly supported distribution with
+wavefront set in the conormal bundle of a point that stays in
+\(B^{-m-n/4}_{2,\infty}\) after every finite word of such tests, but
+whose exact Lagrangian order is \(m+(1-\rho)n/2\). For
+\(1/2<\rho\leq1\) we prove a replacement: membership in \(I^m_\rho\) is
+equivalent to \(L^2\) bounds for all graph-normal derivatives on
+frequency balls of radius \(\la{\xi}^{\rho}\), and we give its intrinsic
+microlocal formulation.
+\end{abstract}
+
+\section{The failed converse and its replacement}\label{sec:intro}
+
+The fixed annular endpoint does not determine the exact order of a
+general-symbol Lagrangian distribution, even when every admissible
+iterated test is imposed. H\"ormander states in the last paragraph of \cite[p.~16]{HIV}
+that the class could also be defined by Definition~25.1.1 with the
+first-order tests replaced by tests of order \(2\rho-1\), and leaves
+the details to the reader. His definition of \(I^m_\rho\) in the book,
+by the phase form (25.1.11)$'$ with symbols in \(S^{m-n/4}_\rho\), is not
+affected. The obstruction is concentration inside a frequency
+annulus: a packet of width \(R^\rho\) can have the permitted annular
+\(L^2\) norm while its height exceeds the required symbol bound.
+The point requiring proof is that \emph{every} fixed admissible word
+preserves this concentration.
+
+Throughout, set
+\[
+ \frac12<\rho\leq1,\qquad \delta=1-\rho,\qquad
+ \varepsilon=2\rho-1,\qquad
+ q=m-\frac n4,\qquad M=m+\frac n4.
+\]
+We write \(S_\rho^r=S_{\rho,\delta}^r\), with estimates
+\begin{equation}\label{eq:symbol}
+ |\partial_x^\beta\partial_\xi^\alpha l(x,\xi)|
+ \leq C_{\alpha\beta}\la{\xi}^{r-\rho|\alpha|+\delta|\beta|}
+\end{equation}
+on compact base sets. The Fourier kernel is \(e^{-ix\cdot\xi}\),
+inverse Fourier transformation has factor \((2\pi)^{-n}\), and
+\(D=-i\partial\). We use the phase-defined class \(I_\rho^m\) of
+Lagrangian distributions, with its usual half-density normalization.
+Its coefficient in a frequency graph has order \(q\).
+
+For a smooth closed conic Lagrangian
+\(\Lambda\subset T^*X\setminus0\), let \(\J_\rho(\Lambda)\) consist of
+properly supported operators \(L\in\Psi_{\rho,\delta}^{\varepsilon}\)
+whose principal symbols vanish on \(\Lambda\). In a graph chart this
+means that a full left symbol satisfies
+\begin{equation}\label{eq:restriction}
+ l|_\Lambda\in S_\rho^0(\Lambda)
+\end{equation}
+with all differentiated estimates. The principal class is taken
+modulo \(S_\rho^0\), so this condition is independent of its full
+representative. Equivalently, subtract an order-zero extension of
+the restriction to obtain a representative vanishing exactly on
+\(\Lambda\). Finite-rank bundle-valued operators are allowed.
+
+For a compactly supported distribution \(w\), the endpoint used here is
+\begin{equation}\label{eq:endpoint}
+ \|\widehat w\|_{L^2(A_S)}\leq C S^M,\qquad
+ A_S=\{\xi:S/2<|\xi|<2S\},\qquad S\geq2.
+\end{equation}
+The bounded-frequency block is in \(L^2\) automatically. This is
+\(B^{-M}_{2,\infty}\); local membership means the same statement after
+compact smooth multiplication. The annular formula is explicitly
+recalled in the proof of \cite[Proposition~25.1.3, p.~6]{HIV}.
+Thus the condition proposed on page~16 is
+\begin{equation}\label{eq:allwords}
+ L_1\cdots L_Nu\in B^{-M}_{2,\infty,\mathrm{loc}}
+ \quad\text{for every }N\geq0,\quad L_j\in\J_\rho(\Lambda).
+\end{equation}
+The constants may depend on the word. There is no bound uniform in
+the word length.
+
+\begin{theorem}\label{thm:counter}
+Let \(n\geq1\), \(m\in\R\), and \(1/2<\rho<1\). For
+\(\Lambda=T_0^*\R^n\setminus0\), there is a compactly supported
+distribution \(u\) satisfying \eqref{eq:allwords} and
+\[
+ \WF(u)\subset\{0\}\times\R_+e_1.
+\]
+Its exact Lagrangian order at that ray is
+\[
+ u\in I_\rho^{\,m+\delta n/2}(\R^n,\Lambda),\qquad
+ u\notin I_\rho^{\,m+\delta n/2-\gamma}
+ \quad\text{microlocally at }(0,e_1),\quad \gamma>0.
+\]
+In particular, \eqref{eq:allwords} does not imply \(u\in I_\rho^m\).
+\end{theorem}
+
+The replacement tests the scale on which a symbol may vary. In
+adapted base coordinates write
+\[
+ \Lambda=\{(H'(\xi),\xi)\},
+\]
+where \(H\) is real and homogeneous of degree one at high frequency
+on a cone. Choose a real \(h\in S_{1,0}^1\) with compactly supported
+inverse Fourier transform and \(h-H\in S^{-\infty}\) on that cone.
+Such a regularization exists by the construction recalled in
+Section~\ref{sec:graph}. Put
+\begin{equation}\label{eq:normals}
+ Q_j=x_j-\partial_{\xi_j}h(D).
+\end{equation}
+These operators are proper and commute.
+
+\begin{theorem}\label{thm:intrinsic}
+Let \(1/2<\rho\leq1\), let \(X\) have dimension \(n\geq1\), and let
+\(\Lambda\subset T^*X\setminus0\) be a smooth closed conic Lagrangian.
+A distributional half-density \(u\), possibly with values in a
+finite-rank smooth vector bundle, belongs to \(I_\rho^m(X,\Lambda)\)
+if and only if the following conditions hold:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \(\WF(u)\subset\Lambda\).
+\item At every point of \(\Lambda\), there are adapted graph
+coordinates, a bundle frame, and a properly supported ordinary
+order-zero scalar cutoff \(A\), elliptic at that point, with compact
+output support and microsupport inside the graph patch, such that
+\begin{equation}\label{eq:cells}
+ \|\widehat{Q^\alpha Au}\|_{L^2(B(\zeta,cR^\rho))}
+ \leq C_\alpha R^{q+\rho n/2-\rho|\alpha|},
+ \qquad R=\la{\zeta},
+\end{equation}
+for every multi-index \(\alpha\) and every sufficiently large centre
+\(\zeta\) in an interior cone.
+\end{enumerate}
+Here \(c>0\) is fixed and small enough that the balls remain in the
+available cone; when \(\rho=1\), it is also smaller than a fixed radial
+margin. If the conditions hold for one collection of such choices,
+they hold for every such collection after shrinking the local patch.
+\end{theorem}
+
+The construction and the two-way cell criterion are due to the
+AI-generated exposition of GPT-6.1 Sol \cite[\S\S4--9]{SolPackets}.
+The argument below follows that construction. Its main estimate is
+the uniform action of an arbitrary test on a modulated and rescaled
+Schwartz family. This turns the quantifier over all words into
+uniform packet bounds; lacunarity then separates the two remote
+frequency tails. The proof of the cell criterion is the standard
+Sobolev-rescaling argument underlying
+\cite[Proposition~25.1.3, pp.~5--6]{HIV}, applied at radius \(R^\rho\).
+It is included to specify the exact powers and the microlocal choices.
+
+H\"ormander's phase-defined general-symbol class and its invariance
+are already established in \cite[Theorem~3.2.1 and
+Definition~3.2.2, pp.~146--147]{H71}. The correction concerns the
+alternative definition by iterated tests stated on \cite[p.~16]{HIV}; the ordinary
+\(\rho=1\) theorem and the phase calculus remain valid.
+The arbitrary-test estimate is Lemma~\ref{lem:uniform} on
+page~\pageref{lem:uniform}; the compact construction and its exact
+order are proved in Section~\ref{sec:packets}, beginning on
+page~\pageref{sec:packets}; the cell equivalence is proved in
+Section~\ref{sec:cells}, page~\pageref{sec:cells}.
+
+\section{Graph coefficients and the necessary direction}\label{sec:graph}
+
+We first recall the known phase facts used in both proofs. A local
+nondegenerate phase with \(N\) variables represents \(I_\rho^m\) with
+amplitude order
+\[
+ m+\frac n4-\frac N2.
+\]
+Every nonzero conic Lagrangian germ becomes a frequency graph after
+an actual change of base coordinates
+\cite[Theorem~3.1.3, pp.~135--137]{H71}. In such coordinates, a compact
+localization with wavefront inside the graph patch satisfies
+\begin{equation}\label{eq:graph}
+ u\in I_\rho^m
+ \quad\Longleftrightarrow\quad
+ e^{iH(\xi)}\widehat u(\xi)\in S_\rho^{m-n/4}
+\end{equation}
+on each interior cone, modulo rapidly decreasing terms.
+
+For clarity, the order in \eqref{eq:graph} follows by Fourier
+transforming a phase representation, writing \(\theta=R\vartheta\),
+and applying stationary phase in the \(n+N\) transverse variables:
+\[
+ \left(m+\frac n4-\frac N2\right)+N-\frac{n+N}{2}
+ =m-\frac n4.
+\]
+The complete differentiated reduction is
+\cite[Theorem~3.2.4 and formulas (3.2.24), (3.2.23)',
+pp.~149--153]{H71}. The first omitted order is lower by
+\(2\rho-1>0\). The converse is the inverse Fourier representation
+with phase \(x\cdot\xi-H(\xi)\), which has \(N=n\). Phase equivalence
+in \cite[Theorem~3.2.1(ii), pp.~146--147]{H71} makes this the
+intrinsic phase class.
+
+The proper regularization in \eqref{eq:normals} is also standard
+\cite[Proposition~25.1.3, pp.~5--6]{HIV}. Extend \(H\) smoothly
+through bounded frequencies and outside a slightly larger cone.
+Multiply \(\mathcal F^{-1}H\) by a real even compact cutoff equal to
+one near the origin, and take its Fourier transform \(h\).
+The off-origin kernel is smooth and rapidly decreasing with all
+derivatives, so \(h-H\in S^{-\infty}\) on the working cone.
+The multiplier \(h\) is real; its kernel, and those of its
+frequency derivatives, have compact support. Thus each \(Q_j\)
+is proper and locally of order zero. Fourier differentiation gives
+\begin{equation}\label{eq:gauge}
+ [Q_j,Q_k]=0,\qquad
+ \widehat{Q^\alpha u}
+ =e^{-ih}i^{|\alpha|}\partial_\xi^\alpha
+       (e^{ih}\widehat u).
+\end{equation}
+
+\begin{proposition}\label{prop:necessary}
+Every \(L\in\J_\rho(\Lambda)\) preserves \(I_\rho^m\). Consequently
+every \(u\in I_\rho^m\) satisfies \eqref{eq:allwords}.
+Conversely, \eqref{eq:allwords} implies
+\(\WF(u)\subset\Lambda\).
+\end{proposition}
+
+\begin{proof}
+The preservation argument is graph-normal division, as in the
+ordinary proof of \cite[Proposition~25.1.3, p.~6]{HIV}.
+In a compact graph chart, Taylor's formula gives
+\begin{equation}\label{eq:division}
+ l(x,\xi)=l_0(\xi)+
+ \sum_j(x_j-H_j(\xi))c_j(x,\xi),\qquad
+ l_0\in S_\rho^0,\quad c_j\in S_\rho^\rho.
+\end{equation}
+Indeed, \(c_j\) is the integral of \(\partial_{x_j}l\) on the segment
+from \(H'(\xi)\) to \(x\), whose order is
+\(\varepsilon+\delta=\rho\). In a frequency derivative the extra
+factor \(\partial_\xi H'\) has order \(-1\); the accompanying base
+derivative costs \(\delta\), giving the required net gain \(\rho\).
+The same chain rule proves all mixed estimates.
+
+Write \(\widehat u=e^{-iH}v\), \(v\in S_\rho^q\). Full left
+quantization acts on this integral with amplitude \(lv\). Since
+\((x_j-H_j)e^{i(x\cdot\xi-H)}
+=i^{-1}\partial_{\xi_j}e^{i(x\cdot\xi-H)}\), integration by parts
+replaces that amplitude by
+\[
+ l_0v+i\sum_j\partial_{\xi_j}(c_jv)\in S_\rho^q.
+\]
+The order is unchanged because \(\rho-\rho=0\).
+The phase calculus just recalled justifies the regularized
+integration and compact localization. Proper smooth residual kernels
+produce smooth outputs. The argument applies componentwise with
+matrix factors in their original order.
+
+Iteration preserves the same phase class. Its graph coefficient has
+annular norm \(O(S^M)\), since \(q+n/2=M\).
+Finite microlocal partitions give \eqref{eq:allwords}.
+
+For the converse wavefront assertion, choose an ordinary scalar
+operator of order \(\varepsilon\) elliptic at a covector outside
+\(\Lambda\), with principal support disjoint from \(\Lambda\).
+It is an admissible test. Its \(N\)-th power and an ordinary
+microlocal parametrix give
+\(u\in H^{N\varepsilon-M-\eta}\) there, for every \(\eta>0\), because
+\(B^{-M}_{2,\infty}\subset H^{-M-\eta}\).
+Taking \(N\) arbitrarily large proves the assertion.
+\end{proof}
+
+\section{Every admissible test acts uniformly on a packet}
+
+The physical packet scale is \(R^{-\rho}\). After modulation and
+dilation, Taylor division at the point conormal cancels the apparent
+positive order of a test. Frequencies that move close to zero in the
+original variables move far out in the rescaled variables, where
+Schwartz decay controls them. Keeping both regions is what permits
+arbitrary tests and subsequent iteration.
+
+\begin{lemma}\label{lem:uniform}
+Suppose \(1/2<\rho<1\), and let \(l\) be a full left symbol with compact
+base support satisfying
+\[
+ l\in S_{\rho,\delta}^{\varepsilon},\qquad l(0,\xi)\in S_\rho^0.
+\]
+For \(R\geq2\), define
+\[
+ U_Rf(x)=R^{\rho n/2}e^{iRx_1}f(R^\rho x).
+\]
+Then \(U_R^{-1}\Op(l)U_R\) maps bounded subsets of \(\Sch\) to bounded
+subsets of \(\Sch\), uniformly in \(R\). Each output seminorm is
+controlled by finitely many input seminorms.
+\end{lemma}
+
+\begin{proof}
+Its exact full left symbol is
+\[
+ l_R(z,\eta)=l(R^{-\rho}z,Re_1+R^\rho\eta).
+\]
+Taylor division at zero gives
+\[
+ l(x,\xi)=s(\xi)+\sum_jx_jc_j(x,\xi),\qquad
+ s\in S_\rho^0,\quad c_j\in S_{\rho,\delta}^{\rho}.
+\]
+The coefficients have uniform estimates on all base points after
+the fixed extension; they need not have compact support.
+
+Put \(\xi=Re_1+R^\rho\eta\) and \(r=\la{\xi}\). On \(r\geq R/2\),
+a differentiated \(s\)-term is bounded by
+\(C R^{\rho|\alpha|}r^{-\rho|\alpha|}\).
+A differentiated Taylor term is bounded by a constant times
+\(\la z\) and
+\begin{equation}\label{eq:scaledbound}
+ R^{-\rho(1+b)+\rho|\alpha|}
+ r^{\rho+\delta b-\rho|\alpha|}
+ =R^{-\varepsilon b}
+   (r/R)^{\rho+\delta b-\rho|\alpha|}.
+\end{equation}
+Here \(b=|\beta|\) if the displayed factor \(z_j\) is not
+differentiated, and \(b=|\beta|-1\geq0\) otherwise.
+The ratio \(r/R\) is bounded below and is at most
+\(C(1+|\eta|)\). Hence these expressions grow at most polynomially
+in \(\eta\), uniformly in \(R\).
+
+On \(r<R/2\), one has \(|\eta|\geq cR^\delta\).
+Every fixed differentiated symbol estimate is bounded by a fixed
+power of \(R\), which can be absorbed into a fixed power of
+\(\la\eta\). The Taylor factor still has degree at most one in
+\(z\). Therefore, in both regions,
+\begin{equation}\label{eq:polybound}
+ |\partial_z^\beta\partial_\eta^\alpha l_R(z,\eta)|
+ \leq C_{\alpha\beta}\la z\,\la\eta^{N_{\alpha\beta}}.
+\end{equation}
+
+Differentiate the Fourier formula for \(\Op(l_R)f\) in \(z\).
+Integration by parts with \((1-\Delta_\eta)^K\) divides it by
+\((1+|z|^2)^K\). Equation~\eqref{eq:polybound} and finitely many
+Schwartz seminorms of \(\widehat f\) bound the resulting integrals
+uniformly. Choosing \(2K\) larger than the desired position weight
+plus one proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:words}
+Assume \(1/2<\rho<1\) and insert a common compact input cutoff.
+For every fixed finite word
+\(W\) of proper tests in \(\J_\rho(T_0^*\R^n\setminus0)\), every
+uniformly Schwartz-bounded family \(f_R\), and every scalar \(d_R\),
+\[
+ W(d_RU_Rf_R)=d_RU_Rg_{R,W},
+\]
+where \(g_{R,W}\) is uniformly Schwartz-bounded.
+\end{corollary}
+
+\begin{proof}
+Properness supplies compact output sets at the finitely many stages
+of the word. Between the required compact sets, each operator is
+the full left form in Lemma~\ref{lem:uniform} plus a smooth compact
+kernel. The conjugated action of such a kernel is
+\begin{equation}\label{eq:smoothkernel}
+ R^{-\rho n}e^{-iR^\delta z_1}
+ \int e^{iR^\delta w_1}
+ K(R^{-\rho}z,R^{-\rho}w)f_R(w)\,dw.
+\end{equation}
+Position weights cost fixed powers of \(R^\rho\), and derivatives
+of the outer exponential cost fixed powers of \(R^\delta\).
+Integration by parts in \(w_1\) gains \(R^{-\delta}\) each time.
+Since \(\delta>0\), these gains dominate any prescribed output
+seminorm. Initial compact multiplication gives the uniformly
+Schwartz family \(\chi(R^{-\rho}z)f_R(z)\).
+Apply the lemma and this kernel estimate successively.
+\end{proof}
+
+\begin{remark}\label{rem:printedtests}
+The two test families suggested on \cite[p.~16]{HIV} are included.
+For \(r=\la\xi\), a compact \(\chi=1\) near zero gives
+\[
+ r^\rho\chi(xr^\delta)x_j,\qquad
+ r^\varepsilon(1-\chi(xr^\delta)).
+\]
+Both have order \(\varepsilon\) and vanish at \(x=0\).
+The first support condition gives \(|x|\lesssim r^{-\delta}\);
+each base derivative costs \(r^\delta\).
+On the differentiated cutoff support, frequency derivatives gain
+\(r^{-1}\). The graph versions replace \(x\) by \(x-H'(\xi)\);
+the extra derivative has net gain \(r^{-1+\delta}=r^{-\rho}\).
+A packet of width \(r^{-\rho}\) lies well inside the tube of width
+\(r^{-\delta}\). The uncut symbol \(x_jr^\rho\) has order \(\rho\)
+and is not itself an admissible global test when \(\rho<1\).
+\end{remark}
+
+\section{A compact distribution with the wrong order}\label{sec:packets}
+
+In this section \(1/2<\rho<1\).
+Corollary~\ref{cor:words} leaves only a summation problem. We use
+geometrically separated packet centres, estimate the lower and upper
+frequency tails separately, and finally inspect each centre after
+compact localization. The last step rules out cancellation and
+proves the precise microlocal order.
+
+Choose \(\Phi\in C_c^\infty(B(0,1))\) with \(\Phi(0)>0\), and put
+\(\psi=\mathcal F^{-1}\Phi\). Choose \(\chi_0\in C_c^\infty\) equal to
+one near zero. Let
+\[
+ L\in\mathbb N,\qquad L\delta\geq4,\qquad R_j=2^{Lj},\qquad
+ a=M-\frac{\rho n}{2}=q+\frac{\delta n}{2}.
+\]
+Define
+\begin{equation}\label{eq:construction}
+ u(x)=\chi_0(x)\sum_{j\geq1}
+ R_j^{M+\rho n/2}e^{iR_jx_1}\psi(R_j^\rho x)
+ =:\sum_{j\geq1}u_j(x).
+\end{equation}
+Before compact multiplication, its Fourier packets are
+\begin{equation}\label{eq:rawpacket}
+ R_j^a\Phi\!\left(\frac{\xi-R_je_1}{R_j^\rho}\right).
+\end{equation}
+Their supports have radius \(R_j^\rho\leq R_j/16\) and are disjoint.
+Pairing with a Schwartz test gives arbitrary decay in \(R_j\),
+so their sum converges in \(\Sch'\) for every real \(m\).
+Multiplication by \(\chi_0\) defines the compact distribution
+\eqref{eq:construction}. Proper pseudodifferential continuity permits
+each fixed word to pass through this distributional sum.
+
+\begin{proof}[Endpoint estimate for Theorem~\ref{thm:counter}]
+The initial profiles \(\chi_0(R_j^{-\rho}\,\cdot)\psi\) are uniformly
+Schwartz. Corollary~\ref{cor:words} therefore gives
+\begin{equation}\label{eq:wordpacket}
+ \widehat{Wu_j}(\xi)=R_j^a
+ G_{j,W}\!\left(\frac{\xi-R_je_1}{R_j^\rho}\right),
+ \qquad \{G_{j,W}\}_j\text{ bounded in }\Sch.
+\end{equation}
+Its full \(L^2\) norm is \(O(R_j^M)\). On \(A_S\), the indices with
+\(S/4\leq R_j\leq4S\) are bounded in number and contribute \(O(S^M)\).
+No orthogonality of the transformed packets is needed.
+
+For the remaining indices, their distance from the annulus and its
+volume give, for every sufficiently large integer \(N\),
+\begin{align}
+ \|\widehat{Wu_j}\|_{L^2(A_S)}
+ &\leq C_NS^{n/2-N}R_j^{a+\rho N},
+ &&R_j<S/4,\label{eq:lowtail}\\
+ \|\widehat{Wu_j}\|_{L^2(A_S)}
+ &\leq C_NS^{n/2}R_j^{a-\delta N},
+ &&R_j>4S.\label{eq:hightail}
+\end{align}
+Choose \(N>n/2\) with \(a+\rho N>0\) and \(a-\delta N<0\).
+The increasing and decreasing geometric sums then both have bound
+\[
+ C_NS^{M-\delta(N-n/2)}\leq C_NS^M.
+\]
+At bounded frequency the high tail remains summable. These estimates
+give \(L^2\) convergence on each frequency block to the already
+constructed distributional word, and prove \eqref{eq:endpoint}.
+Every output is compactly supported by properness. Further compact
+localizations are allowed as order-zero tests, proving
+\eqref{eq:allwords}.
+\end{proof}
+
+\begin{proof}[Proof of wavefront containment and exact order in
+Theorem~\ref{thm:counter}]
+On compact sets disjoint from zero, the Schwartz decay of
+\(\psi(R_j^\rho x)\) dominates every derivative of the coefficient
+and modulation. Thus the series is smooth there. Outside any fixed
+cone about \(e_1\), one has
+\[
+ |\xi-R_je_1|\geq c(|\xi|+R_j).
+\]
+Splitting the indices at \(R_j\asymp|\xi|\) in
+\eqref{eq:wordpacket}, with the empty word and arbitrarily large
+Schwartz exponents, gives rapid Fourier decay. The same argument
+applies after compact multiplication, so the asserted wavefront
+containment follows.
+
+Put \(\psi_j(z)=\chi_0(R_j^{-\rho}z)\psi(z)\). The difference
+\(\psi_j-\psi\) is supported where \(|z|\gtrsim R_j^\rho\);
+Schwartz decay shows that it tends to zero faster than every power
+of \(R_j^{-1}\) in each Schwartz seminorm. Its own packet therefore
+contributes \(R_j^a(\Phi(0)+o(1))\) at \(R_je_1\).
+The other packets have total contribution at most
+\begin{equation}\label{eq:centertail}
+ C_N\sum_{k<j}R_j^{-N}R_k^{a+\rho N}
+ +C_N\sum_{k>j}R_k^{a-\delta N}
+ \leq C_NR_j^{a-\delta N},
+\end{equation}
+provided \(a+\rho N>0\) and \(a-\delta N<0\).
+Consequently
+\begin{equation}\label{eq:center}
+ R_j^{-a}\widehat u(R_je_1)\longrightarrow\Phi(0)>0.
+\end{equation}
+
+After any fixed frequency derivative, the same estimates hold with
+\(a\) replaced by \(a-\rho|\alpha|\). The nearby packets and both
+tails give
+\[
+ |\partial_\xi^\alpha\widehat u(\xi)|
+ \leq C_\alpha\la\xi^{a-\rho|\alpha|}.
+\]
+Thus \(\widehat u\in S_\rho^a\), whereas \eqref{eq:center} excludes
+every smaller order. Replacing \(\chi_0\) by
+\(\vartheta\chi_0\), for any compact \(\vartheta=1\) near zero,
+preserves that limit. The exclusion is therefore microlocal at
+\((0,e_1)\). The graph convention \eqref{eq:graph} gives the exact
+distribution order \(a+n/4=m+\delta n/2\).
+\end{proof}
+
+\section{Frequency cells recover the exact symbol order}\label{sec:cells}
+
+The loss in the annular test is the square root of the ratio between
+annular volume \(R^n\) and cell volume \(R^{\rho n}\).
+The normal generators in \eqref{eq:normals} turn their Fourier
+energies into derivative energies of one scalar gauge. Rescaling a
+cell to a fixed ball then permits the usual interior Sobolev
+inequality without any order loss.
+
+\begin{proposition}\label{prop:cell}
+Let \(w\) be compactly supported in a graph chart, and use the real
+proper regularization \(h\) above. On interior cones,
+\eqref{eq:cells}, with \(Au\) replaced by \(w\), is equivalent to
+\[
+ e^{iH}\widehat w\in S_\rho^q.
+\]
+To recover a pointwise derivative of order \(k\), it suffices to
+impose the cell estimates through order \(k+s\), for any integer
+\(s>n/2\).
+\end{proposition}
+
+\begin{proof}
+Write \(v_h=e^{ih}\widehat w\). Since \(h-H\) is rapidly decreasing
+on the cone, \(v_h\in S_\rho^q\) is equivalent to the stated
+condition. If this holds, the pointwise derivative estimate, cell
+volume and \eqref{eq:gauge} immediately give \eqref{eq:cells}.
+
+For the converse, set
+\[
+ F_\zeta(z)=R^{-q}v_h(\zeta+R^\rho z),\qquad |z|<c,
+ \qquad R=\la\zeta.
+\]
+The gauge factor is unimodular. Therefore
+\begin{equation}\label{eq:rescale}
+ \|\partial_z^\alpha F_\zeta\|_{L^2(B(0,c))}
+ =R^{-q+\rho|\alpha|-\rho n/2}
+ \|\widehat{Q^\alpha w}\|_{L^2(B(\zeta,cR^\rho))}
+ \leq C_\alpha.
+\end{equation}
+The interior Sobolev inequality, applied after a fixed cutoff on a
+smaller ball, bounds derivatives of order \(k\) at zero from the
+norms through order \(k+s\), \(s>n/2\). Scaling back gives
+\[
+ |\partial_\xi^\alpha v_h(\zeta)|
+ \leq C_\alpha R^{q-\rho|\alpha|}.
+\]
+These are precisely the full symbol estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intrinsic}]
+For \(u\in I_\rho^m\), the standard phase wavefront theorem gives
+\(\WF(u)\subset\Lambda\)
+\cite[Theorem~3.2.6, p.~154]{H71}.
+Proposition~\ref{prop:necessary} preserves its class under \(A\).
+The graph coefficient criterion and Proposition~\ref{prop:cell}
+then give \eqref{eq:cells}.
+
+Conversely, the cell estimates give \(Au\in I_\rho^m\) on a smaller
+graph cone. An ordinary proper elliptic parametrix \(B\) for \(A\)
+there satisfies \(u=BAu\) modulo a microlocally smooth section.
+Proposition~\ref{prop:necessary} gives the phase class of \(BAu\).
+Away from \(\Lambda\), smoothness follows from the wavefront
+assumption. A finite cosphere partition over each compact base set
+assembles these local conclusions. The established phase class is
+independent of coordinates and frames, so the same implication
+proves independence of all the choices in the statement.
+\end{proof}
+
+\begin{remark}
+For \(n=2\), \(\rho=3/4\), and \(m=0\), one has
+\[
+ q=-\frac12,\qquad M=\frac12,\qquad a=-\frac14.
+\]
+A packet has frequency width \(R^{3/4}\), height \(R^{-1/4}\),
+and \(L^2\) size \(R^{1/2}\), exactly the annular endpoint.
+The cell estimate for order zero would allow only \(R^{1/4}\).
+The construction has exact Lagrangian order \(1/4\).
+When \(\rho=1\), the height gap disappears, consistently with the
+ordinary theorem.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{H71}
+L.~H\"ormander,
+\emph{Fourier integral operators. I},
+Acta Math. \textbf{127} (1971), 79--183.
+\href{https://doi.org/10.1007/BF02392052}{doi:10.1007/BF02392052}.
+
+\bibitem{HIV}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators IV:
+Fourier Integral Operators},
+second edition (1994), reprinted in Classics in Mathematics,
+Springer, 2009.
+\href{https://doi.org/10.1007/978-3-642-00136-9}
+{doi:10.1007/978-3-642-00136-9}.
+Definition~25.1.1 and Proposition~25.1.3, pp.~4--6;
+the general-symbol discussion following Theorem~25.1.10, p.~16.
+
+\bibitem{SolPackets}
+GPT-6.1 Sol (OpenAI) at reasoning effort ultra,
+\emph{Iterated tests and frequency packet regularity},
+AI-generated \href{https://openmaths.org/courses/AN-04/reconstructions/20261015-rho-iterated-packets/iterated-tests-and-frequency-packet-regularity.html}{Open Maths lesson},
+\S\S4--9 (the packet construction, arbitrary-word estimate and
+frequency-cell criterion).
+Accessed 9 December 2026.
+
+\end{thebibliography}
+\end{document}
