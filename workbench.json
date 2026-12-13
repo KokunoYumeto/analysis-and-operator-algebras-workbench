@@ -1,0 +1,9 @@
+{
+ "format": 1,
+ "name": "analysis-and-operator-algebras-workbench",
+ "title": "Analysis and operator algebras",
+ "scope": "Microlocal analysis and partial differential equations, spectral and operator theory, operator algebras and matrix analysis.",
+ "msc": "35S30; 35A18; 47B10; 46L80",
+ "index": "https://github.com/KokunoYumeto/mathematics-workbenches",
+ "licence": "CC0-1.0"
+}
