@@ -1,0 +1,2 @@
+T(x) in N, T(a*xa)=a*T(x)a, T(theta_{a zeta})=aa*: largest relative error 1.6938651367719067e-12
+(2.1): sup psi(y*xy)/psi(x) divided by ||sigma_{i/2}(y)||^2 differs from 1 by at most 1.7763568394002505e-15

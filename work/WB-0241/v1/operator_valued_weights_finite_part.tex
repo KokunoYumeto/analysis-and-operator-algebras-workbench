@@ -1,0 +1,646 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Normal bimodule maps on dense subalgebras extend to operator valued weights, but not always with the same finite part: an answer to a question of Haagerup},
+  pdfauthor={Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vnt}{\mathbin{\overline{\otimes}}}
+\newcommand{\lin}{\operatorname{span}}
+
+\title{Normal bimodule maps on dense subalgebras\\ extend to operator valued weights,\\ but not always with the same finite part:\\ an answer to a question of Haagerup}
+\author{Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(N\subseteq M\) be von Neumann algebras, let \(\fm\) be a \(\sigma\)-weakly dense \(*\)-subalgebra of \(M\) that is spanned by its positive elements, and let \(S\colon\fm\to N\) be a linear map that
+satisfies \(S(axb)=aS(x)b\) for \(a,b\in N\) and respects the suprema of bounded increasing nets on which it is bounded. Haagerup asked in 1979 (Problem~2.11 in the
+first part of \emph{Operator valued weights in von Neumann algebras}, p.~191) whether \(S\) is the finite part of a normal operator valued weight from \(M\) to~\(N\). We prove that \(S\) always extends to a normal semifinite
+operator valued weight and that there is a largest extension. Its finite part is \(\fm\) if and only if the set of all positive \(x\in\fm\) with \(S(x)\le1\) is
+\(\sigma\)-weakly closed in~\(M\). For a given \(M\) this holds for all \(N\) and \(S\) if and only if \(M\) is finite, and for a given \(N\) it holds for all \(M\) and
+\(S\) if and only if \(N\) has finite dimension. So the answer to the question is no in general, already for \(\ell^\infty\subseteq B(\ell^2)\). We also show that every normal subadditive
+weight on \(M\) is \(\sigma\)-weakly lower semicontinuous if and only if \(M\) is finite. Haagerup asked in 1975 whether this is true for all~\(M\). Bikchentaev gave a positive answer for commutative and for finite atomic algebras, and Choi and Jo have recently found a counterexample on \(B(\ell^2)\).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+Let \(N\subseteq M\) be von Neumann algebras with the same unit. An operator valued weight from \(M\) to \(N\) is an unbounded version of a conditional
+expectation. Its values belong to the \emph{extended positive part} \(\hat N_+\) of~\(N\). This is the set of all additive, homogeneous and lower
+semicontinuous functions \(N_*^+\to[0,\infty]\), and it contains~\(N_+\). An \emph{operator valued weight} is an additive and homogeneous map
+\(T\colon M_+\to\hat N_+\) with \(T(a^*xa)=a^*T(x)a\) for \(a\in N\). It is \emph{normal} if it respects the suprema of bounded increasing nets. These
+notions are due to Haagerup \cite{Haa79a}. The books of Str\u{a}til\u{a} \cite[pp.~99--158]{Str20} and Takesaki \cite[Section~IX.4]{Tak03} give accounts of the theory. The elements \(x\in M_+\) with \(T(x)\in N_+\) span a \(*\)-subalgebra \(\fm_T\) of~\(M\), and \(T\) defines a
+linear map \(\dot T\colon\fm_T\to N\). We call it the \emph{finite part} of~\(T\). If \(\fm_T\) is \(\sigma\)-weakly dense in \(M\), then \(T\) is called \emph{semifinite}.
+
+Let \(\fm\) be a \(\sigma\)-weakly dense \(*\)-subalgebra of \(M\) that is spanned by \(\fm_+=\fm\cap M_+\) and satisfies \(N\fm\subseteq\fm\) and
+\(\fm N\subseteq\fm\). Let \(S\colon\fm\to N\) be a linear map with the following two properties.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item\label{P1} \(S(axb)=aS(x)b\) for \(x\in\fm\) and \(a,b\in N\).
+\item\label{P2} If \((x_i)\) is an increasing net in \(\fm_+\) for which the norms of the elements \(x_i\) and \(S(x_i)\) are bounded, then the supremum \(x\) of the net
+belongs to \(\fm\), and \(S(x)=\sup_iS(x_i)\).
+\end{enumerate}
+The finite part \(\dot T\colon\fm_T\to N\) of a normal semifinite operator valued weight has these properties. Haagerup had met such maps in the literature as ``generalized conditional expectations'', and he wanted to know under which conditions
+they can be extended to normal operator valued weights. He asked \cite[Problem~2.11, p.~191]{Haa79a}: is there for every \(S\) with the properties \ref{P1} and \ref{P2} a normal operator valued weight \(T\) with \(\dot T=S\), and is it unique? The condition \(\dot T=S\) includes the equality \(\fm_T=\fm\).
+
+The answer to the second question is yes, and this is known: it is \cite[Corollary~4.6]{Zsi22}, due to Zsid\'o. The argument is also contained in Takesaki's book, in the proof of \cite[Lemma~IX.4.21~(ii)]{Tak03}.
+Zsid\'o proves more \cite[Theorem~4.5]{Zsi22}: if two normal semifinite operator valued weights \(T\) and \(T_1\) satisfy \(\fm_T\subseteq\fm_{T_1}\) and agree on \(\fm_T\cap M_+\), then \(T_1\le T\). Lemma~\ref{l:compare} gives a short proof. For \(N=\CC\) the answer to the first question is also yes, because by Lemma~\ref{l:hereditary} the function that is equal to \(S\) on \(\fm_+\) and
+\(\infty\) on \(M_+\setminus\fm_+\) is a normal weight. This paper deals with the first question for arbitrary~\(N\).
+
+\subsection{Results}\label{sec:results}
+
+We write \(F\le E\) for two operator valued weights if \(F(x)\le E(x)\) for all \(x\in M_+\).
+
+\begin{maintheorem}\label{thm:A}
+Let \(S\colon\fm\to N\) have the properties \ref{P1} and \ref{P2}. There is a normal semifinite operator valued weight \(E\) from \(M\) to \(N\) such that
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item\label{A1} \(\fm\subseteq\fm_E\), and \(\dot E=S\) on \(\fm\);
+\item\label{A2} if \(F\) is a normal operator valued weight from \(M\) to \(N\) with \(\fm\subseteq\fm_F\) and \(\dot F=S\) on \(\fm\), then \(F\le E\), and
+\(F(x)=E(x)\) for all \(x\in\fm_E\cap M_+\);
+\item\label{A3} an element \(x\in M_+\) belongs to \(\fm_E\) if and only if there is an increasing net \((f_i)\) of projections in \(N\) with the supremum~\(1\) such
+that \(f_ixf_i\in\fm\) for all \(i\) and the norms of the elements \(S(f_ixf_i)\) are bounded. In this case \(E(x)\) is the strong limit of these elements.
+\end{enumerate}
+\end{maintheorem}
+
+In \ref{A3} the elements \(f_ixf_i\) converge to~\(x\), but in general they do not increase, and they do not lie below~\(x\). So one cannot conclude from
+\ref{P2} that \(x\in\fm\). The proof of \ref{A2} does not use that \(F\) is normal.
+
+\begin{maintheorem}\label{thm:B}
+Let \(S\) and \(E\) be as in Theorem~\textup{\ref{thm:A}}. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item\label{B1} There is a normal operator valued weight \(T\) from \(M\) to \(N\) with \(\dot T=S\).
+\item\label{B2} \(\fm_E=\fm\).
+\item\label{B3} The set \(\{x\in\fm_+:S(x)\le1\}\) is \(\sigma\)-weakly closed in \(M\).
+\end{enumerate}
+In this case \(T=E\).
+\end{maintheorem}
+
+So the properties \ref{P1} and \ref{P2} are sufficient for an extension, but the finite part of the extension can be larger than~\(\fm\). The finite parts of the normal semifinite operator valued weights from \(M\) to \(N\) are exactly the positive maps \(S\) that satisfy \ref{P1} and~\ref{B3} (Remark~\ref{r:finiteparts}).
+
+There can be other extensions of \(S\) than \(E\), even for \(N=\CC\). Such examples have been known since 1973; they are due to Connes (\cite[Exemple~8]{Con73}, quoted in \cite[Remark~3.2]{Zsi22}) and to Pedersen and Takesaki \cite[Proposition~7.8]{PT73}. Let \(A\) and \(B\) be closed densely defined operators on a Hilbert space \(H\), and let \(B\) be a proper extension of~\(A\). For \(x\in B(H)_+\) let
+\(\varphi_A(x)\) be the square of the Hilbert--Schmidt norm of \(Ax^{1/2}\) if this operator is defined on all of \(H\) and is a Hilbert--Schmidt operator, and \(\infty\) otherwise. Then \(\varphi_A\) and \(\varphi_B\)
+are normal semifinite weights on \(B(H)\) that agree on~\(\fm_{\varphi_A}\), but \(\varphi_B\ne\varphi_A\). So the finite part of \(\varphi_A\) has the two extensions \(\varphi_A\) and~\(\varphi_B\). In the example of Pedersen and Takesaki one can take for \(A\) and \(B\) the operator \(d/dt\) on \(L^2(0,2\pi)\) with the boundary conditions \(\zeta(0)=\zeta(2\pi)=0\) and \(\zeta(0)=\zeta(2\pi)\); they describe the two weights by the self-adjoint extensions \(A^*A\) and \(B^*B\) of \(-d^2/dt^2\).
+Without the property \ref{P2} even less is true: there are two normal semifinite weights on \(B(H)\) with orthogonal supports that agree on a \(\sigma\)-weakly dense \(*\)-subalgebra, as van Daele has shown \cite[Theorem~3]{vD81}.
+
+\begin{maintheorem}\label{thm:C}
+For a map \(S\) with the properties \ref{P1} and \ref{P2} let \(E\) be the operator valued weight of Theorem~\textup{\ref{thm:A}}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item\label{C1} If \(M\) is finite, or if \(N\) has finite dimension, then \(\fm_E=\fm\) for every map \(S\) with the properties \ref{P1} and~\ref{P2}.
+\item\label{C2} If \(M\) is not finite, then there are a von Neumann subalgebra \(N\) of \(M\) with the same unit and a map \(S\) with the properties \ref{P1} and \ref{P2} for which \(\fm_E\ne\fm\).
+\item\label{C3} If \(N\) has infinite dimension, then there are a von Neumann algebra \(M\supseteq N\) with the same unit and a map \(S\) with the properties \ref{P1} and \ref{P2} for which \(\fm_E\ne\fm\).
+\end{enumerate}
+\end{maintheorem}
+
+So the answer to Haagerup's first question is no in general. For a given \(M\) it is yes for all \(N\) if and only if \(M\) is finite, and for a given \(N\) it is yes for all
+\(M\) if and only if \(N\) has finite dimension.
+
+The simplest counterexample is the following. Let \(N=\ell^\infty\) act on \(\ell^2\) by multiplication, let \(M=B(\ell^2)\), and let \((\delta_n)_{n\ge1}\) be
+the canonical basis. Let \(\fn\) be the left ideal of all \(b\in M\) for which the vectors \(n\,b\delta_n\) are bounded and converge weakly to~\(0\), and let
+\(\fm\) be the linear span of \(\fn^*\fn\). The map \(S(x)=(n^2\langle x\delta_n,\delta_n\rangle)_n\) on \(\fm\) has the properties \ref{P1} and~\ref{P2}, as we show in Section~\ref{sec:examples}. Let
+\(b=\sum_n\frac1n\langle\,\cdot\,,\delta_n\rangle\delta_1\). Then \(n\,b\delta_n=\delta_1\) for all \(n\), so \(b\notin\fn\) and \(b^*b\notin\fm\). But
+\(E(b^*b)=1\).
+
+\subsection{Subadditive weights}\label{sec:subadditive}
+
+There is a connection with an older question of Haagerup. Let \(w\colon M_+\to[0,\infty]\) be a function that is increasing, subadditive and homogeneous
+and respects the suprema of bounded increasing nets. Is it \(\sigma\)-weakly lower semicontinuous? This is Problem~1.10 in \cite{Haa75}. Bikchentaev proved that the answer is yes if \(M\) is commutative \cite[Theorem~3.1]{Bik11}. He also gave a positive answer if \(M\) is finite and atomic, which means that \(M\) is a direct product of matrix algebras \cite[pp.~73--74]{Bik13}, and, for arbitrary atomic algebras, for the functions with \(w(x^*x)=w(xx^*)\) for all \(x\in M\) \cite[Theorem, p.~74]{Bik13}. Both results are right, but a lemma in their proofs has to be corrected (Remark~\ref{r:atomic}). In general the answer is no: Choi and Jo have
+found a counterexample on \(B(\ell^2)\) \cite{CJ26}. The two other problems of \cite{Haa75} have been solved, Problem~2.7 by Choi \cite{Cho26} and Problem~1.11 by Blecher and Choi \cite{BC26}; there the answers are positive. Now let \(S\) have the properties \ref{P1} and~\ref{P2}. We define \(w(x)=\|S(x)\|\) for \(x\in\fm_+\)
+and \(w(x)=\infty\) for all other \(x\in M_+\). By \ref{P2} and Lemma~\ref{l:hereditary} this function has all the properties in the question of 1975. It is \(\sigma\)-weakly lower
+semicontinuous if and only if the condition \ref{B3} of Theorem~\ref{thm:B} is satisfied. So a counterexample to Problem~2.11 of \cite{Haa79a} is also a
+counterexample to Problem~1.10 of \cite{Haa75}. By Theorem~\ref{thm:C}~\ref{C2} there is one on every algebra \(M\) that is not finite. This also follows from the example of Choi and Jo: such an algebra has a direct summand \(M_1\vnt B(\ell^2)\) with \(M_1\ne0\), and one composes their function with \(\omega\otimes\mathrm{id}\) for a normal state \(\omega\) on~\(M_1\).
+
+\begin{maintheorem}\label{thm:D}
+Let \(M\) be a von Neumann algebra. Every function \(w\colon M_+\to[0,\infty]\) that is increasing, subadditive and homogeneous and respects the suprema of bounded increasing nets is \(\sigma\)-weakly lower semicontinuous if and only if \(M\) is finite.
+\end{maintheorem}
+
+The new part is that all finite algebras have this property; that no other algebra has it can be seen from the example of Choi and Jo, as we have just explained. So both questions have a positive answer for the same algebras~\(M\), and Theorem~\ref{thm:C}~\ref{C1} for finite \(M\) is a consequence of Theorem~\ref{thm:D}.
+
+\subsection{The idea of the proofs}
+
+For Theorem~\ref{thm:A} we choose a faithful normal semifinite weight \(\varphi\) on \(N\) and look for the weight \(\psi=\varphi\circ E\) on~\(M\). We define \(\psi(x)\) as the
+infimum of the numbers \(\sup_n\varphi(S(z_n))\), where \((z_n)\) runs through the bounded increasing sequences in \(\fm_+\) with \(x\le\sup_nz_n\). It is clear that \(\psi\)
+is subadditive. To see that it is additive one cuts \(x\) with spectral projections of the element \(\sup_nS(z_n)\) of \(\hat N_+\). By Haagerup's existence
+theorem \cite[Theorem~5.1]{Haa79b} we have \(\psi=\varphi\circ E\) with an operator valued weight \(E\) if the modular automorphism group of \(\psi\) extends that
+of~\(\varphi\). At first we do not know anything about the modular group of~\(\psi\). But the definition of \(\psi\) gives the estimate
+\[
+\psi(y^*xy)\le\|\sigma_{i/2}^\varphi(y)\|^2\,\psi(x)\qquad(x\in M_+)
+\]
+for all \(y\in N\) that are entire for \(\sigma^\varphi\), and we show in Lemma~\ref{l:criterion} that this is enough. The reason is that a contractive unital
+homomorphism of \(C^*\)-algebras respects the involution.
+
+For Theorem~\ref{thm:D} let \((x_j)\) be a bounded sequence with \(w(x_j)\le1\) that converges strongly to~\(x\). If \(M\) has a finite trace, then there are large projections \(s\) for which a subsequence of \((sx_j^{1/2})\)
+converges to \(sx^{1/2}\) in the norm. This does not give \(w(x^{1/2}sx^{1/2})\le1\) at once, because \(w(1)\) can be infinite. Suppose, to simplify, that there are projections \(g\) with \(w(g)<\infty\) for which the trace of \(1-g\) is as small as we like. Then we can choose \(s\) such that the elements \(sx_j^{1/2}\) and \(sx^{1/2}\) do not change
+if we multiply them from the right by such projections~\(g\). For the projection onto the closure of the range of \(x^{1/2}(1-g)\) is equivalent to a subprojection of \(1-g\), and so its
+trace is small. In the counterexample above this is impossible, because the range of \(b(1-f)\) is \(\CC\delta_1\) for every projection \(f\ne1\) in~\(\ell^\infty\).
+
+\medskip
+We have found neither an answer to Haagerup's first question nor the result on all finite algebras in Theorem~\ref{thm:D} in the literature. Theorems~\ref{thm:A} and~\ref{thm:B} and part~\ref{C3} of Theorem~\ref{thm:C} are also proved in Section~7.5 of the book \cite{MT26}, which has the same author. This paper was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max. No human has
+checked it.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The extended positive part}
+
+We use the terminology of \cite{Haa79a}. Let \(M\) act on a Hilbert space \(H\), and let \(\omega_\xi(y)=\langle y\xi,\xi\rangle\) for \(\xi\in H\). Every
+\(m\in\hat N_+\) has a unique spectral resolution \cite[Lemma~1.4 and Theorem~1.5]{Haa79a}: there are exactly one projection \(p\in N\) and exactly one positive self-adjoint operator \(h\) on
+\((1-p)H\), affiliated with \(N_{1-p}\), such that \(m(\omega_\xi)=\|h^{1/2}\xi\|^2\) for \(\xi\in D(h^{1/2})\) and \(m(\omega_\xi)=\infty\) for all other \(\xi\in H\). We write
+\(m=h+\infty p\), and we denote by \(1_{[0,\lambda]}(m)\in N\) the spectral projection of \(h\) for the interval \([0,\lambda]\). It increases to \(1-p\) for
+\(\lambda\to\infty\). If \(m(\omega)\le c\,\omega(1)\) for all \(\omega\in N_*^+\), then \(m\in N_+\) and \(m\le c\). For \(a\in N\) the element \(a^*ma\) is defined by
+\((a^*ma)(\omega)=m(a\omega a^*)\), where \((a\omega a^*)(y)=\omega(a^*ya)\). An increasing net in \(\hat N_+\) has a supremum, which is formed pointwise.
+
+A weight on \(N\) is called n.s.f.\ if it is normal, semifinite and faithful. A normal weight \(\varphi\) has exactly one additive and homogeneous extension
+\(\varphi\colon\hat N_+\to[0,\infty]\) that respects the suprema of increasing nets \cite[Proposition~1.10]{Haa79a}. If \(\varphi\) is faithful and \(\varphi(m)<\infty\)
+for an \(m=h+\infty p\), then \(n\varphi(p)\le\varphi(m)\) for all \(n\in\NN\), and so \(p=0\). Normal weights are \(\sigma\)-weakly lower semicontinuous, and
+a weight \(\varphi\) is normal if \(\varphi(\sum_ix_i)=\sum_i\varphi(x_i)\) for every family in \(N_+\) with bounded finite partial sums
+\cite[Theorem~1.8]{Haa75}. If \(T\) is a normal operator valued weight from \(M\) to \(N\) and \(\varphi\) is a normal weight on \(N\), then \(\varphi\circ T\) is a
+normal weight on \(M\) \cite[Proposition~2.3]{Haa79a}. We write \(\fn_\varphi=\{a:\varphi(a^*a)<\infty\}\).
+
+\begin{lemma}\label{l:compare}
+Let \(E\) and \(F\) be operator valued weights from \(M\) to \(N\) with \(F(x)=E(x)\) for all \(x\in\fm_E\cap M_+\). Then \(F\le E\).
+\end{lemma}
+
+For normal semifinite \(E\) and \(F\) this is \cite[Theorem~4.5~(i)]{Zsi22}. The proof uses the argument of \cite[Lemma~IX.4.21~(ii)]{Tak03}.
+
+\begin{proof}
+Let \(x\in M_+\), \(E(x)=h+\infty p\) and \(g_n=1_{[0,n]}(E(x))\). The element \(E(g_nxg_n)=g_nE(x)g_n\) is bounded, and so it is equal to
+\(F(g_nxg_n)=g_nF(x)g_n\). Let \(\omega\in N_*^+\) with \(E(x)(\omega)<\infty\). Then \(\omega(p)=0\), and the functionals \(g_n\omega g_n\) converge to \(\omega\) in the norm. Hence
+\[
+F(x)(\omega)\le\liminf_nF(x)(g_n\omega g_n)=\liminf_nE(x)(g_n\omega g_n)\le E(x)(\omega).\qedhere
+\]
+\end{proof}
+
+\subsection{The map \texorpdfstring{\(S\)}{S} on smaller elements}
+
+\begin{lemma}\label{l:hereditary}
+Let \(S\colon\fm\to N\) have the property~\ref{P2}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item If \(x\in\fm_+\), \(y\in M\) and \(0\le y\le x\), then \(y\in\fm\) and \(0\le S(y)\le S(x)\).
+\item \(\fn=\{b\in M:b^*b\in\fm\}\) is a \(\sigma\)-weakly dense left ideal of \(M\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If \(x\in\fm_+\), then the elements \(0,x\) form an increasing net with the supremum~\(x\). So \(S(x)\ge S(0)=0\). Now let \(x\in\fm_+\) with \(\|x\|\le1\), let \(e\) be the support of~\(x\), and let
+\[
+A=\{r\in eMe:x^{1/2}rx^{1/2}\in\fm\}.
+\]
+This is a linear space that contains \(e\) and is closed under the involution. We show that \(A=eMe\).
+
+\emph{\(A\) contains the limits of its bounded increasing nets, and it is closed in the norm.} Let \((r_i)\) be an increasing net in \(A\) with \(-ce\le r_i\le ce\) and with
+the limit~\(r\). The elements \(x_i=x^{1/2}(r_i+ce)x^{1/2}\) of \(\fm_+\) increase, and \(S(x_i)\le2cS(x)\), because \(2cx-x_i\in\fm_+\). So by \ref{P2} their supremum
+\(x^{1/2}rx^{1/2}+cx\) belongs to \(\fm\), and \(r\in A\). If \(r=\sum_nr_n\) with self-adjoint \(r_n\in A\) and \(\|r_n\|\le2^{-n}\), then
+\(r+e=\sum_n(r_n+2^{-n}e)\) is a limit of this kind. Hence \(A\) is closed in the norm.
+
+\emph{\(A\) is an algebra.} Let \(r\in A\) and \(b=x^{1/2}rx^{1/2}\in\fm\). We write \(1-(1-s)^n=s\,q_n(s)\) with a polynomial~\(q_n\). The element \(r\,xq_n(x)\,r^*\) belongs to \(A\), because
+\(x^{1/2}(r\,xq_n(x)\,r^*)x^{1/2}=b\,q_n(x)\,b^*\in\fm\). For \(n\to\infty\) the elements \(xq_n(x)=1-(1-x)^n\) increase to~\(e\). So \(rr^*\in A\) for every \(r\in A\), and by polarization
+\(A\) is an algebra.
+
+By a theorem of Kadison \cite[Lemma~1]{Kad56} a \(C^*\)-algebra of operators on \(eH\) that contains the identity and the limits of its bounded increasing nets is a von Neumann algebra. So \(A\) is a von Neumann algebra on~\(eH\).
+For \(a\in\fm\) we have \(x^{1/2}ax^{1/2}\in A\), because \(xax\in\fm\). Since \(\fm\) is dense in \(M\), it follows that \(x^{1/2}Mx^{1/2}\subseteq A\). So \(A\) contains \(e_nMe_n\) for all
+projections \(e_n=1_{(1/n,\infty)}(x)\), and since \(e_n\to e\), we get \(A=eMe\).
+
+If \(0\le y\le x\), then \(y^{1/2}=vx^{1/2}\) with a \(v\in M\). So \(y=x^{1/2}v^*vx^{1/2}\in\fm\), and \(S(x)-S(y)=S(x-y)\ge0\).
+
+(b) If \(a\in M\) and \(b,c\in\fn\), then \((ab)^*ab\le\|a\|^2b^*b\) and \((b+c)^*(b+c)\le2b^*b+2c^*c\). So \(\fn\) is a left ideal by~(a). It contains \(x^{1/2}\) for
+\(x\in\fm_+\), and so it contains~\(\fm\).
+\end{proof}
+
+\subsection{A criterion for operator valued weights}
+
+Let \(\psi\) be an n.s.f.\ weight on \(M\) with the modular automorphism group~\(\sigma^\psi\). For \(z\in\CC\) let \(D(\sigma_z^\psi)\) be the set of all \(y\in M\) for which
+\(t\mapsto\sigma_t^\psi(y)\) has a \(\sigma\)-weakly continuous extension to the closed strip between \(\RR\) and \(z+\RR\) that is analytic in the interior; its value at
+\(z\) is \(\sigma_z^\psi(y)\). The operators \(\sigma_z^\psi\) are closed for the \(\sigma\)-weak topology, \(\sigma_{-z}^\psi\) is the inverse of \(\sigma_z^\psi\), and
+\(\sigma_{z+w}^\psi=\sigma_z^\psi\sigma_w^\psi\) if \(z\) and \(w\) do not lie on different sides of~\(\RR\) \cite[p.~192]{Haa79a}. They are also multiplicative; for \(\sigma_{i/2}^\psi\) this follows from the last formula of \cite[Lemma~3.3]{Haa79a}. An element is \emph{entire} if it belongs to all
+\(D(\sigma_z^\psi)\). By \cite[Lemma~3.3]{Haa79a}, applied to \(y^*\), we have for \(y\in M\) and \(k\ge0\)
+\begin{equation}\label{e:right}
+\psi(y^*xy)\le k^2\psi(x)\text{ for all }x\in M_+\iff y\in D(\sigma_{i/2}^\psi)\text{ and }\|\sigma_{i/2}^\psi(y)\|\le k .
+\end{equation}
+
+\begin{lemma}\label{l:criterion}
+Let \(\varphi\) be an n.s.f.\ weight on \(N\), and let \(\psi\) be a normal semifinite weight on \(M\) such that
+\begin{equation}\label{e:criterion}
+\psi(y^*xy)\le\|\sigma_{i/2}^\varphi(y)\|^2\,\psi(x)
+\end{equation}
+for all \(x\in M_+\) and all \(y\in N\) that are entire for \(\sigma^\varphi\). Then there is a normal operator valued weight \(E\) from \(M\) to \(N\) with \(\varphi\circ E=\psi\).
+\end{lemma}
+
+By \eqref{e:right}, applied to \(\varphi\), the condition is also necessary. Haagerup uses this in the proof of \cite[Theorem~4.7]{Haa79a}.
+
+\begin{proof}
+First let \(\psi\) be faithful. We write \(\beta=\sigma^\varphi\) and \(\sigma=\sigma^\psi\). Let \(\cT\) be the set of the entire elements of~\(N\). It is a \(\sigma\)-weakly
+dense \(*\)-subalgebra of \(N\) with \(1\in\cT\), and the maps \(\beta_z\) are automorphisms of the algebra \(\cT\) with \(\beta_z(y)^*=\beta_{\bar z}(y^*)\).
+
+By \eqref{e:right} we have \(\cT\subseteq D(\sigma_{i/2})\) and \(\|\sigma_{i/2}(y)\|\le\|\beta_{i/2}(y)\|\) for \(y\in\cT\). So \(\pi(a)=\sigma_{i/2}(\beta_{-i/2}(a))\) defines a
+homomorphism \(\pi\colon\cT\to M\) with \(\pi(1)=1\) and \(\|\pi(a)\|\le\|a\|\). It extends to the norm closure of \(\cT\), which is a \(C^*\)-algebra. If \(\omega\) is a
+state on \(M\), then \(\omega\circ\pi\) is a functional with the norm at most \(1\) and with the value \(1\) at~\(1\), and so it is a state. Hence \(\pi(a^*)=\pi(a)^*\). Let
+\(y\in\cT\). For \(a=\beta_{i/2}(y^*)\) we have \(a^*=\beta_{-i/2}(y)\), and the equation \(\pi(a)^*=\pi(a^*)\) becomes
+\[
+\sigma_{-i/2}(y)=\sigma_{i/2}(y^*)^*=\sigma_{i/2}(\beta_{-i}(y)).
+\]
+We apply \(\sigma_{-i/2}\) to both sides. It follows that \(y\in D(\sigma_{-i})\) and \(\sigma_{-i}(y)=\beta_{-i}(y)\) for all \(y\in\cT\). This is also true for all \(y\in D(\beta_{-i})\). For
+the elements \(y_n=(n/\pi)^{1/2}\int e^{-nt^2}\beta_t(y)\,dt\) belong to~\(\cT\), we have \(y_n\to y\) and \(\beta_{-i}(y_n)\to\beta_{-i}(y)\) \(\sigma\)-weakly, and
+\(\sigma_{-i}\) is closed. So the analytic generator \(\sigma_{-i}\) extends the analytic generator~\(\beta_{-i}\). By \cite[Lemma~4.4]{Haa79a} this implies
+\(\sigma_t(y)=\beta_t(y)\) for all \(y\in N\) and \(t\in\RR\). By \cite[Theorem~5.1]{Haa79b} there is a faithful normal semifinite operator valued weight \(E\) from \(M\) to \(N\) with \(\varphi\circ E=\psi\).
+
+In general let \(p\) be the largest projection in \(M\) with \(\psi(p)=0\). Then \(Mp=\{x\in M:\psi(x^*x)=0\}\). For \(y\in\cT\) we have \(\psi(y^*py)=0\) by
+\eqref{e:criterion}, and so \(py=pyp\). Since \(\cT\) is a dense \(*\)-subalgebra, \(p\) commutes with~\(N\). Let \(c=1-p\), and let \(z\) be the projection in the centre
+of \(N\) for which \(\kappa(y)=yc\) is an isomorphism of \(Nz\) onto~\(Nc\). We have \(\psi(x)=\psi(cxc)\) for \(x\in M_+\). The restriction of \(\psi\) to \(cMc\) is n.s.f.,
+and together with the weight \(\varphi\circ\kappa^{-1}\) on the subalgebra \(Nc\) of \(cMc\) it satisfies~\eqref{e:criterion}. So the first part of the proof gives an operator valued weight \(E_c\) from \(cMc\) to \(Nc\)
+with \(\varphi\circ\kappa^{-1}\circ E_c=\psi\) on \((cMc)_+\). Then \(E(x)=\kappa^{-1}(E_c(cxc))\) is a normal operator valued weight from \(M\) to \(N\) with \(\varphi\circ E=\psi\).
+\end{proof}
+
+\begin{remark}\label{r:existence}
+Haagerup's proof of the existence theorem uses crossed products. Falcone and Takesaki \cite[Theorem~2.1]{FT99} and Takesaki's book \cite[Theorem~IX.4.18]{Tak03} prove the theorem
+without crossed products. One step of their proof uses the following lemma \cite[Lemma~2.3]{FT99}, \cite[Lemma~IX.4.20]{Tak03}: if \(\psi\) is an n.s.f.\ weight on~\(M\), then a sequence \((a_n)\) in~\(M\) satisfies
+\begin{equation}\label{e:ftlemma}
+\psi(x)=\sum_n\psi(a_nxa_n^*)\qquad(x\in M_+)
+\end{equation}
+if and only if \(a_n\in D(\sigma_{-i/2}^\psi)\) for all \(n\) and \(\sum_n\sigma_{-i/2}^\psi(a_n)^*\sigma_{-i/2}^\psi(a_n)=1\). In the GNS representation of \(\psi\), with the canonical map \(\Lambda\) and the modular conjugation \(J\), we have
+\(\psi(a_ny^*ya_n^*)=\|\sigma_{-i/2}^\psi(a_n)J\Lambda(y)\|^2\) for \(a_n\in D(\sigma_{-i/2}^\psi)\) and \(\psi(y^*y)<\infty\) \cite[Lemma~3.3]{Haa79a}. So the second condition says that all \(a_n\) belong to
+\(D(\sigma_{-i/2}^\psi)\) and that \eqref{e:ftlemma} holds for all \(x\) with \(\psi(x)<\infty\). It does not imply \eqref{e:ftlemma} for the other~\(x\). For let \(A\subset B\) be operators and \(\varphi_A\), \(\varphi_B\) weights as in
+Section~\ref{sec:results}, let \(B\) be injective (for example, take \(1+d/dt\) in the place of \(d/dt\) there), and let \(\psi(x)=\varphi_A(x_{11})+\varphi_B(x_{22})\) for the positive \(2\times2\) matrices \(x\) over \(B(H)\). For the matrix units \(a_1=e_{21}\) and \(a_2=e_{22}\) we have
+\[
+\psi(a_1xa_1^*)+\psi(a_2xa_2^*)=\varphi_B(x_{11})+\varphi_B(x_{22})\le\psi(x),
+\]
+with equality if \(\psi(x)<\infty\). By \eqref{e:right}, applied to \(a_1^*\) and \(a_2^*\), the second condition is satisfied. But for a unit vector \(\eta\in D(B)\) that is not in \(D(A)\) and the projection \(x\) onto
+\(\CC(\eta,0)\) the left side is \(\|B\eta\|^2\), and \(\psi(x)=\infty\). The proof of the theorem uses the lemma in this direction for a weight on \(M\) that need not be bounded, and for all \(x\in M_+\) \cite[p.~332]{FT99}, \cite[p.~226]{Tak03}. So it needs a further argument for the \(x\) with \(\psi(x)=\infty\). The theorem itself is not affected, because Haagerup's proof does not use the lemma. A proof without crossed products that does not use
+the lemma is given in \cite[Section~7.4]{MT26}.
+\end{remark}
+
+\section{The largest extension}\label{sec:extension}
+
+In this section \(S\colon\fm\to N\) is a map with the properties \ref{P1} and~\ref{P2}, and \(\fn\) is the left ideal of Lemma~\ref{l:hereditary}. Since \(N\fm\subseteq\fm\) and \(\fm N\subseteq\fm\), we have \(\fn N\subseteq\fn\). We prove
+Theorem~\ref{thm:A}. First we show how an element of \(\fm\) can be cut out of the supremum of a sequence in \(\fm_+\) on which \(S\) is not bounded.
+
+\begin{lemma}\label{l:cut}
+Let \(\varphi\) be an n.s.f.\ weight on \(N\), let \((z_n)\) be a bounded increasing sequence in \(\fm_+\) with the supremum \(z\), and suppose that
+\(c=\sup_n\varphi(S(z_n))\) is finite. Let \(m\in\hat N_+\) be the supremum of the elements \(S(z_n)\), and let \(f_\lambda=1_{[0,\lambda]}(m)\) for \(\lambda>0\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \(\varphi(1-f_\lambda)\le c/\lambda\), and \(f_\lambda\) increases to \(1\) for \(\lambda\to\infty\).
+\item If \(y\in M\) and \(0\le y\le z\), then \(f_\lambda yf_\lambda\in\fm\) and \(S(f_\lambda yf_\lambda)\le f_\lambda mf_\lambda\le\lambda\).
+\item If \(y\in\fm\) and \(0\le y\le z\), then \(\varphi(S(y))\le c\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have \(\varphi(m)=c<\infty\). So \(m\) is a positive self-adjoint operator, without the value \(\infty\), and \(\lambda(1-f_\lambda)\le m\).
+
+(b) The elements \(S(f_\lambda z_nf_\lambda)=f_\lambda S(z_n)f_\lambda\) increase to \(f_\lambda mf_\lambda\le\lambda\). So by \ref{P2} \(f_\lambda zf_\lambda\in\fm\) and
+\(S(f_\lambda zf_\lambda)=f_\lambda mf_\lambda\). The statement for \(y\) follows from Lemma~\ref{l:hereditary}.
+
+(c) By (b) \(\varphi(f_\lambda S(y)f_\lambda)\le\varphi(f_\lambda mf_\lambda)\le\varphi(m)=c\). For \(\lambda\to\infty\) we get the claim, because \(\varphi\) is
+lower semicontinuous.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Zorn's lemma there is a family \((\omega_j)\) in \(N_*^+\) whose supports \(q_j\) are mutually orthogonal and have the sum~\(1\). Then \(\varphi=\sum_j\omega_j\) is an n.s.f.\ weight on~\(N\). For \(x\in M_+\) let
+\[
+\psi(x)=\inf\,\sup_n\,\varphi(S(z_n)),
+\]
+where the infimum is taken over all bounded increasing sequences \((z_n)\) in \(\fm_+\) with \(x\le\sup_nz_n\); it is \(\infty\) if there is no such sequence. We show in
+four steps that \(\psi\) is a normal semifinite weight. By Lemma~\ref{l:cut}~(c)
+\begin{equation}\label{e:onm}
+\psi(x)=\varphi(S(x))\qquad(x\in\fm_+).
+\end{equation}
+Clearly \(\psi(\lambda x)=\lambda\psi(x)\) for \(\lambda\ge0\), \(\psi(x+y)\le\psi(x)+\psi(y)\), and \(\psi(x)\le\psi(y)\) if \(x\le y\).
+
+\emph{Step 1: \(\psi(x)+\psi(y)\le\psi(x+y)\).} Let \((z_n)\) be a bounded increasing sequence in \(\fm_+\) with \(x+y\le z=\sup_nz_n\) and
+\(c=\sup_n\varphi(S(z_n))<\infty\). We use the element \(m\) and the projections \(f_\lambda\) of Lemma~\ref{l:cut}. By part (b) of the lemma
+\[
+\varphi(S(f_\lambda xf_\lambda))+\varphi(S(f_\lambda yf_\lambda))\le\varphi(f_\lambda mf_\lambda)\le c .
+\]
+Let \(g_\lambda=1-f_\lambda\). The elements \(g_\lambda z_ng_\lambda\) of \(\fm_+\) increase to \(g_\lambda zg_\lambda\ge g_\lambda xg_\lambda\). So
+\(\psi(g_\lambda xg_\lambda)\le\varphi(g_\lambda mg_\lambda)=c-\varphi(f_\lambda mf_\lambda)\), and this tends to \(0\) for \(\lambda\to\infty\). For \(\eps>0\) we have
+\(x\le(1+\eps)f_\lambda xf_\lambda+(1+\eps^{-1})g_\lambda xg_\lambda\), and hence
+\[
+\psi(x)\le(1+\eps)\,\varphi(S(f_\lambda xf_\lambda))+(1+\eps^{-1})\,\varphi(g_\lambda mg_\lambda).
+\]
+The same is true for~\(y\). We add the two inequalities. For \(\lambda\to\infty\) and then \(\eps\to0\) we get \(\psi(x)+\psi(y)\le c\). The infimum of these numbers \(c\) is \(\psi(x+y)\).
+
+In the next two steps we use the functions \(h_t(s)=s(1+ts)^{-1}\) with \(t>0\). As in the proof of \cite[Lemma~1.3]{Haa75}, they serve to make increasing sequences bounded. They are operator monotone, and since \(0\le h_t(s)\le s\), they map \(\fm_+\) into~\(\fm_+\) by Lemma~\ref{l:hereditary}.
+
+\emph{Step 2: if \(x=\sum_{k=1}^\infty x_k\) with \(x_k\in M_+\), then \(\psi(x)\le\sum_k\psi(x_k)\).} We may suppose that the right side is finite. Let \(\delta>0\). We choose bounded increasing
+sequences \((z_{k,n})_n\) in \(\fm_+\) with \(x_k\le\sup_nz_{k,n}\) and \(\varphi(S(z_{k,n}))\le\psi(x_k)+2^{-k}\delta\). The elements
+\(w_n=h_t(z_{1,n}+\dots+z_{n,n})\) of \(\fm_+\) increase, \(w_n\le1/t\), and \(\varphi(S(w_n))\le\sum_k\psi(x_k)+\delta\). Moreover
+\(\sup_nw_n\ge h_t(x_1+\dots+x_l)\) for all~\(l\). So \(\sup_nw_n\ge h_t(x)\ge(1+t\|x\|)^{-1}x\), and hence \(\psi(x)\le(1+t\|x\|)(\sum_k\psi(x_k)+\delta)\). The claim
+follows for \(t\to0\) and \(\delta\to0\).
+
+\emph{Step 3: if \(\psi(x)=0\), then \(x\in\fm\) and \(S(x)=0\).} For every \(k\) there is a sequence \((z_n)\) as in the definition of \(\psi(x)\) with
+\(\sup_n\varphi(S(z_n))\le4^{-k}\). Lemma~\ref{l:cut} with \(\lambda=2^{-k}\) gives a projection \(e_k\in N\) with \(\varphi(1-e_k)\le2^{-k}\) such that \(y_k=e_kxe_k\) belongs to
+\(\fm\) and \(\|S(y_k)\|\le2^{-k}\). Since \(\varphi\) is faithful and lower semicontinuous, \(0\) is the only \(\sigma\)-weak limit point of the sequence \((1-e_k)\). So
+\(e_k\to1\) and \(y_k\to x\) strongly. By \ref{P2} the supremum \(w_k\) of the elements \(h_1(y_k+\dots+y_n)\), \(n\ge k\), belongs to \(\fm\), and
+\(\|S(w_k)\|\le2^{1-k}\). We have \(h_1(y_j)\le w_k\) for \(j\ge k\), and so \(h_1(x)\le w_k\) for all~\(k\). Hence \(h_1(x)\in\fm\) and \(S(h_1(x))=0\) by Lemma~\ref{l:hereditary}. Since
+\(x\le(1+\|x\|)h_1(x)\), the claim follows.
+
+\emph{Step 4: \(\psi\) is a normal semifinite weight.} By Step~1 it is a weight. For the normality it is enough to show that \(\psi(x)\le\sum_i\psi(x_i)\) if \(x\) is the sum of a
+family \((x_i)\) in \(M_+\). Suppose that the right side is finite. Then \(\psi(x_i)\ne0\) only for countably many~\(i\). By Step~3 and \ref{P2} the sum \(x'\) of the
+other \(x_i\) belongs to \(\fm\), and \(S(x')=0\). So the claim follows from Step~2. The left ideal \(\fn_\psi\) contains the products \(ba\) with \(b\in\fn\) and
+\(a\in\fn_\varphi\), because \(\psi(a^*b^*ba)=\varphi(a^*S(b^*b)a)<\infty\) by~\eqref{e:onm}. These products are \(\sigma\)-weakly total in~\(M\). So \(\psi\) is semifinite.
+
+\emph{The operator valued weight.} Let \(y\in N\) be entire for \(\sigma^\varphi\) and \(k=\|\sigma_{i/2}^\varphi(y)\|\). If \(x\le\sup_nz_n\) with \(z_n\in\fm_+\) as above, then
+\(y^*xy\le\sup_ny^*z_ny\), and \(\varphi(S(y^*z_ny))=\varphi(y^*S(z_n)y)\le k^2\varphi(S(z_n))\) by~\eqref{e:right}. So \(\psi(y^*xy)\le k^2\psi(x)\). By
+Lemma~\ref{l:criterion} there is a normal operator valued weight \(E\) from \(M\) to \(N\) with \(\varphi\circ E=\psi\).
+
+Let \(x\in\fm_+\). We let \(N\) act on the Hilbert space \(H_\varphi\) of the GNS representation of \(\varphi\), and we write \(\Lambda(a)\in H_\varphi\) for the vector of
+\(a\in\fn_\varphi\). By \eqref{e:onm}
+\[
+E(x)(\omega_{\Lambda(a)})=\varphi(a^*E(x)a)=\psi(a^*xa)=\varphi(a^*S(x)a)=\langle S(x)\Lambda(a),\Lambda(a)\rangle .
+\]
+The vectors \(\Lambda(a)\) are dense in \(H_\varphi\), and \(E(x)\) is lower semicontinuous. So \(E(x)(\omega_\xi)\le\langle S(x)\xi,\xi\rangle\) for all \(\xi\in H_\varphi\). Hence \(E(x)\) is
+bounded, and by continuity \(E(x)=S(x)\). This proves~\ref{A1}, and \(E\) is semifinite.
+
+\emph{The projections.} Let \(x\in\fm_E\cap M_+\). For every \(j\) we have \(\psi(q_jxq_j)=\varphi(q_jE(x)q_j)=\omega_j(E(x))<\infty\). So there is a bounded increasing
+sequence \((z_n)\) in \(\fm_+\) with \(q_jxq_j\le\sup_nz_n\) and \(\sup_n\varphi(S(z_n))<\infty\). We can replace \(z_n\) by \(q_jz_nq_j\), because
+\(\varphi(q_jbq_j)=\omega_j(b)\le\varphi(b)\) for \(b\in N_+\). Then the projections \(f_\lambda\) of Lemma~\ref{l:cut} commute with \(q_j\), and
+\(f_\lambda q_jxq_jf_\lambda\in\fm\). So the projections \(g=q_jf_n\) with \(n\in\NN\) satisfy \(x^{1/2}g\in\fn\), and they increase to~\(q_j\). The sums \(f\) of finitely many such projections \(g\) that belong to
+different indices \(j\) form an increasing net with the supremum~\(1\). For every \(f\) we have \(x^{1/2}f\in\fn\), and so \(fxf\in\fm\) and
+\(S(fxf)=E(fxf)=fE(x)f\le\|E(x)\|\).
+
+Conversely let \((f_i)\) be an increasing net of projections in \(N\) with the supremum~\(1\), and let \(f_ixf_i\in\fm\) and \(\|S(f_ixf_i)\|\le c\) for all~\(i\). For
+\(\omega\in N_*^+\) the functionals \(f_i\omega f_i\) converge to \(\omega\) in the norm. So
+\[
+E(x)(\omega)\le\liminf_iE(x)(f_i\omega f_i)=\liminf_i\omega(E(f_ixf_i))=\liminf_i\omega(S(f_ixf_i))\le c\,\omega(1).
+\]
+Hence \(x\in\fm_E\), and \(S(f_ixf_i)=f_iE(x)f_i\) converges strongly to \(E(x)\). This proves~\ref{A3}.
+
+\emph{The other extensions.} Let \(F\) be as in \ref{A2}, let \(x\in\fm_E\cap M_+\), and let \((f_i)\) be as in~\ref{A3}. For \(\omega\in N_*^+\)
+\[
+F(x)(\omega)\le\liminf_iF(x)(f_i\omega f_i)=\liminf_i\omega(F(f_ixf_i))=\liminf_i\omega(S(f_ixf_i))=\omega(E(x)).
+\]
+So \(F(x)\) is bounded, and \(F(x)=\lim_if_iF(x)f_i=\lim_iS(f_ixf_i)=E(x)\). By Lemma~\ref{l:compare} \(F\le E\).
+\end{proof}
+
+\section{Extensions with the same finite part, and finite algebras}\label{sec:same}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\ref{B1}\(\Rightarrow\)\ref{B2}. By Theorem~\ref{thm:A}~\ref{A2} \(T\) and \(E\) agree on \(\fm_E\cap M_+\). So \(\fm_E\subseteq\fm_T=\fm\). It follows that \(T\) and \(E\) have the same
+finite part, and Lemma~\ref{l:compare} gives \(T\le E\) and \(E\le T\).
+
+\ref{B2}\(\Rightarrow\)\ref{B1} is clear with \(T=E\).
+
+\ref{B2}\(\Rightarrow\)\ref{B3}. For \(\omega\in N_*^+\) the function \(x\mapsto E(x)(\omega)\) is a normal weight on~\(M\). So the set of all \(x\in M_+\) with \(E(x)(\omega)\le\omega(1)\) is
+\(\sigma\)-weakly closed. The set in \ref{B3} is the intersection of these sets.
+
+\ref{B3}\(\Rightarrow\)\ref{B2}. Let \(x\in\fm_E\cap M_+\), let \((f_i)\) be as in Theorem~\ref{thm:A}~\ref{A3}, and let \(\|S(f_ixf_i)\|\le c\) for all \(i\) with a \(c>0\). The elements
+\(c^{-1}f_ixf_i\) belong to the set in \ref{B3}, and they converge to~\(c^{-1}x\). So \(x\in\fm\).
+\end{proof}
+
+\begin{remark}\label{r:finiteparts}
+Let \(S\colon\fm\to N\) be a positive linear map with the property \ref{P1} that satisfies the condition \ref{B3} of Theorem~\ref{thm:B}. Then it has the property~\ref{P2}. For let \((x_i)\) be a net as in \ref{P2} with the
+supremum~\(x\), let \(b=\sup_iS(x_i)\), \(\eps>0\) and \(a=(b+\eps)^{-1/2}\). We have \(S(ax_ia)=aS(x_i)a\le1\), and \(ax_ia\to axa\). So \(axa\in\fm\) and \(S(axa)\le1\). Hence
+\(x\in\fm\) and \(S(x)\le b+\eps\) for all \(\eps>0\). Since \(S\) is positive, \(S(x)\ge b\). So the finite parts of the normal semifinite operator valued weights from \(M\) to \(N\) are exactly
+the positive linear maps on subalgebras \(\fm\) as in Section~\ref{sec:intro} that satisfy \ref{P1} and~\ref{B3}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}~\ref{C1}]
+Let \(x\in\fm_E\cap M_+\), and let \((f_i)\) be as in Theorem~\ref{thm:A}~\ref{A3}. We have to show that \(x\in\fm\). If \(N\) has finite dimension, then \(f_i=1\) for large~\(i\), and so \(x\in\fm\).
+
+If \(M\) is finite, then the function \(w\) of Section~\ref{sec:subadditive} is \(\sigma\)-weakly lower semicontinuous by Theorem~\ref{thm:D}, which is proved below without Theorem~\ref{thm:C}~\ref{C1}. So the condition
+\ref{B3} of Theorem~\ref{thm:B} is satisfied, and \(\fm_E=\fm\).
+\end{proof}
+
+If \(N\) is contained in the centre of \(M\), then also \(\fm_E=\fm\) for all~\(S\). For then the elements \(f_ixf_i=xf_i\) increase to~\(x\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+If \(M\) is not finite, then by Theorem~\ref{thm:C}~\ref{C2} and Theorem~\ref{thm:B} there is a map \(S\) for which the function \(w\) of Section~\ref{sec:subadditive} is not \(\sigma\)-weakly lower semicontinuous.
+
+Let \(M\) be finite, and let \(W=\{x\in M_+:w(x)\le1\}\). This set is convex. With \(x\) it contains all \(y\in M_+\) with \(y\le x\), and it contains the suprema of its bounded increasing nets. We show that it is
+\(\sigma\)-weakly closed. For \(a\in M\) let \(l(a)\) be the projection onto the closure of the range of~\(a\).
+
+First let there be a faithful normal tracial state \(\tau\) on~\(M\). On bounded sets the strong topology is given by the norm \(\|a\|_2=\tau(a^*a)^{1/2}\). Since \(W\) is convex, it is enough by the theorem of Krein and
+\v{S}mulian to show that \(W\) contains the strong limit \(x\) of every bounded convergent sequence \((x_j)\) in~\(W\). Let \(b=x^{1/2}\) and \(b_j=x_j^{1/2}\). Then \(\|b_j-b\|_2\to0\).
+
+The set \(\{c\in M:w(c^*c)<\infty\}\) is a left ideal. Its \(\sigma\)-weak closure is \(Mq\) with a projection~\(q\). It contains the \(b_j\), and so \(b_jq=b_j\) and \(bq=b\). In the left ideal there is an increasing net
+\((u_i)\) with \(0\le u_i\le1\) and the supremum~\(q\). The projections \(e=1_{[1/2,1]}(u_i)\) satisfy \(e\le4u_i^2\), hence \(w(e)<\infty\), and \(q-e\le2(q-u_i)\). So there are projections \(e_n\le q\) with \(w(e_n)<\infty\) and
+\(\tau(q-e_n)\le2^{-n}\). The projections \(g_n=\bigwedge_{k\ge n}e_k\) increase to \(q\), and \(w(g_n)<\infty\).
+
+Let \(\delta>0\). We choose \(n_0\le n_1\le\cdots\) with \(\tau(q-g_{n_k})\le2^{-k}\delta\). After that we choose for every \(k\ge1\) an index \(j_k\) and a projection \(r_k\in M\) with
+\[
+\tau(1-r_k)\le2^{-k}\delta\qquad\text{and}\qquad\|r_k(b-b_{j_k})\|^2\,w(g_{n_k})\le2^{-k}.
+\]
+This is possible because \(\|b-b_j\|_2\to0\); one takes a spectral projection of \(|b-b_{j_k}|\). Let \(s\) be the largest projection in \(M\) that is orthogonal to \(l(b(q-g_{n_0}))\) and to the projections \(l(b_{j_k}(q-g_{n_k}))\) and
+\(1-r_k\) for all \(k\ge1\). Since \(l(a(q-g))\) is equivalent to a subprojection of \(q-g\) for \(a\in M\), we have \(\tau(1-s)\le3\delta\). Moreover \(sb=sbg_{n_0}=sbg_{n_k}\) and \(sb_{j_k}=sb_{j_k}g_{n_k}\). So the elements
+\(d_k=s(b-b_{j_k})=sr_k(b-b_{j_k})\) satisfy \(d_k=d_kg_{n_k}\). Hence \(d_k^*d_k\le\|d_k\|^2g_{n_k}\), and \(w(d_k^*d_k)\le2^{-k}\). For \(\eps>0\) we have
+\[
+bsb=(sb_{j_k}+d_k)^*(sb_{j_k}+d_k)\le(1+\eps)\,b_{j_k}sb_{j_k}+(1+\eps^{-1})\,d_k^*d_k ,
+\]
+and \(b_{j_k}sb_{j_k}\le x_{j_k}\). So \(w(bsb)\le1+\eps+(1+\eps^{-1})2^{-k}\). For \(k\to\infty\) and then \(\eps\to0\) we get \(bsb\in W\).
+
+Let \(s_i\) be the projection \(s\) for \(\delta=2^{-i}\), and let \(t_n=\bigwedge_{i\ge n}s_i\). Then \(\tau(1-t_n)\le6\cdot2^{-n}\). The elements \(bt_nb\) belong to \(W\), because \(bt_nb\le bs_nb\), and they increase to \(b^2=x\). So \(x\in W\).
+
+In general there is a family \((z_\alpha)\) of mutually orthogonal projections in the centre of \(M\) with the sum \(1\) such that every \(Mz_\alpha\) has a faithful normal tracial state. Let \(x\) belong to the \(\sigma\)-weak closure
+of \(W\), and let \(z\) be the sum of finitely many of the~\(z_\alpha\). For \(y\in W\) we have \(zy\le y\), and so \(zy\in W\). Hence \(zx\) belongs to the closure of \(W\cap Mz\), and by the first case \(zx\in W\). These elements increase
+to~\(x\). So \(x\in W\).
+\end{proof}
+
+\begin{remark}\label{r:atomic}
+For direct products of matrix algebras Theorem~\ref{thm:D} is the result of Bikchentaev named in Section~\ref{sec:subadditive}. His proof uses \cite[Lemma~1]{Bik13}: if \(M\) has finite dimension, then every increasing function \(w\colon M_+\to[0,\infty]\) with \(w(\lambda x)\le\lambda w(x)\) for \(\lambda>1\) is lower semicontinuous.
+The proof of the lemma uses that \(x_j\to x\) implies \(x\le\lambda x_j\) for \(\lambda>1\) and large~\(j\). This fails for projections of rank one in \(M_2(\CC)\), and the lemma fails there too. For let \(p\) be such a projection, and let \(w(x)=\infty\) if \(x\ge\eps p\) for some \(\eps>0\), and
+\(w(x)=0\) otherwise. Then \(w(p)=\infty\), but \(w(p')=0\) for all other projections \(p'\) of rank one. This function is increasing and homogeneous, but not subadditive.
+
+In the two cases for which the lemma is used it is right. Let \(M\) have finite dimension, and let \(x_j\to x\) in~\(M_+\). First let \(w\) be increasing, subadditive and homogeneous. Then the \(y\in M_+\) with \(w(y)<\infty\) are the positive elements of \(qMq\) for a projection \(q\) with
+\(w(q)<\infty\). If \(w(x_j)\le1\) for all~\(j\), then \(x\in qMq\) and \(x\le x_j+\|x-x_j\|q\), and so \(w(x)\le1\). Now let \(w\) be as in the lemma, and let \(w(y^*y)=w(yy^*)\) for all \(y\in M\). Then \(w(uyu^*)=w(y)\) for \(y\in M_+\) and all unitaries \(u\in M\). In every matrix algebra
+that is a summand of \(M\) the eigenvalues of \(x_j\), in decreasing order, converge to those of~\(x\). So for \(\lambda>1\) and large \(j\) there are unitaries \(u_j\in M\) with \(x\le\lambda u_jx_ju_j^*\), and hence \(w(x)\le\lambda w(x_j)\). The other steps of the two proofs are right.
+\end{remark}
+
+\section{Counterexamples}\label{sec:examples}
+
+We construct the counterexamples as restrictions of the finite part of a normal operator valued weight to smaller subalgebras.
+
+\begin{lemma}\label{l:restrict}
+Let \(T\) be a normal operator valued weight from \(M\) to \(N\), and let \(\fn\) be a \(\sigma\)-weakly dense left ideal of \(M\) with \(\fn N\subseteq\fn\) such that \(T(b^*b)\in N_+\) for \(b\in\fn\). We suppose:
+\begin{itemize}[leftmargin=1.6em]
+\item[\textup{(\(\ast\))}] If \(b\in M\) and \(T(b^*b)\in N_+\), and if \((r_i)\) is an increasing net in \(M\) with \(0\le r_i\le1\) and \(r_ib\in\fn\) for all \(i\), whose supremum is the
+projection onto the closure of the range of \(b\), then \(b\in\fn\).
+\end{itemize}
+Then \(\fm=\lin\fn^*\fn\) is a \(\sigma\)-weakly dense \(*\)-subalgebra of \(M\) with \(\fm_+=\{b^*b:b\in\fn\}\) and \(N\fm N\subseteq\fm\), and the restriction \(S\) of \(\dot T\) to \(\fm\) has the properties \ref{P1}
+and~\ref{P2}.
+\end{lemma}
+
+\begin{proof}
+Let \(b_1,b_2\in\fn\) and \(c=b_1^*b_1+b_2^*b_2\). Then \(b_j=v_jc^{1/2}\) with elements \(v_j\in M\) for which \(v_1^*v_1+v_2^*v_2\) is the support of~\(c\), and so \(c^{1/2}=v_1^*b_1+v_2^*b_2\in\fn\). If \(0\le x\le c\), then \(x^{1/2}\in Mc^{1/2}\subseteq\fn\). So the elements \(b^*b\) with \(b\in\fn\) form a hereditary convex cone, and as for weights it follows that \(\fm\) is a \(*\)-subalgebra with \(\fm_+=\{b^*b:b\in\fn\}\). It is dense, because \(\fn\) is dense. The property \ref{P1} is clear. Let \((x_i)\) be a net as in \ref{P2} with the
+supremum \(x\), and let \(b=x^{1/2}\). Since \(T\) is normal, \(T(x)=\sup_iS(x_i)\) is bounded. We have \(x_i=br_ib\), where the elements \(r_i\in M\) with \(0\le r_i\le1\) increase to the support of~\(b\). Then
+\(r_i^{1/2}b=v_ix_i^{1/2}\) with \(v_i\in M\), and \(x_i^{1/2}\in\fn\). So \(r_ib\in\fn\). By (\(\ast\)) \(b\in\fn\). Hence \(x\in\fm\) and \(S(x)=T(x)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}~\ref{C2}]
+Let \(M\) be a von Neumann algebra that is not finite. It is the direct sum of an algebra \(M_0\) and a properly infinite algebra \(M_1\ne0\). If there is an example for \(M_1\) with a
+subalgebra \(N_1\) and a map \(S_1\), then \(N=M_0\oplus N_1\) and \(S(x_0\oplus x_1)=x_0\oplus S_1(x_1)\) are an example for~\(M\). Since \(M_1\) is properly infinite, it is isomorphic to
+\(M_1\vnt B(\ell^2)\). So we may suppose that \(M=M_1\vnt B(\ell^2)\), where \(M_1\) acts on a Hilbert space \(K\ne0\) and \(M\) acts on \(H=K\otimes\ell^2\).
+
+Let \(N=1\otimes\ell^\infty\), let \(\xi\in K\) be a unit vector, and let \(\xi_n=n\,\xi\otimes\delta_n\). The extended positive part of \(\ell^\infty\) is the set of all sequences in \([0,\infty]\), and
+\[
+T(x)=(\langle x\xi_n,\xi_n\rangle)_{n\ge1}
+\]
+is a normal operator valued weight from \(M\) to~\(N\). Let \(\fn\) be the set of all \(b\in M\) for which the vectors \(b\xi_n\) are bounded and converge weakly to~\(0\). This is a left ideal, because bounded
+operators are weakly continuous. For \(a\in N\) the vector \(a\xi_n\) is a multiple of \(\xi_n\) with a bounded factor, and so \(\fn N\subseteq\fn\). Let \(f_k\in N\) be the projection onto the
+span of \(K\otimes\delta_1,\dots,K\otimes\delta_k\). Then \(Mf_k\subseteq\fn\), because \(f_k\xi_n=0\) for \(n>k\). So \(\fn\) is dense.
+
+We verify (\(\ast\)). Let \(\|T(b^*b)\|\le c^2\), that is, \(\|b\xi_n\|\le c\) for all~\(n\). Let \(r_ib\in\fn\), and let \(r_i\) increase to the projection \(e\) onto the closure of~\(bH\). For \(\zeta\in H\) we have
+\[
+\langle b\xi_n,\zeta\rangle=\langle b\xi_n,e\zeta\rangle=\langle r_ib\xi_n,\zeta\rangle+\langle b\xi_n,(e-r_i)\zeta\rangle .
+\]
+For a fixed \(i\) the first term tends to \(0\) for \(n\to\infty\), and the second is at most \(c\,\|(e-r_i)\zeta\|\). Since \(r_i\to e\) strongly, \(\langle b\xi_n,\zeta\rangle\to0\). So \(b\in\fn\).
+
+Now let \(S\) be the map of Lemma~\ref{l:restrict}, and let \(b_0=1\otimes\sum_n\frac1n\langle\,\cdot\,,\delta_n\rangle\delta_1\). This is an element of \(M\) with \(b_0\xi_n=\xi\otimes\delta_1\) for all~\(n\). So \(b_0\notin\fn\), but
+\(b_0f_k\in\fn\). Let \(x_0=b_0^*b_0\). We have \(f_kx_0f_k\in\fm\) and \(S(f_kx_0f_k)=T(f_kx_0f_k)=f_k\). So \(x_0\in\fm_E\) by Theorem~\ref{thm:A}~\ref{A3}. If \(x_0\) belonged to \(\fm\), then we would have
+\(x_0=b^*b\) with \(b\in\fn\) and \(b_0=vb\) with \(v\in M\), and \(b_0\) would belong to~\(\fn\). So \(x_0\notin\fm\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}~\ref{C3}]
+Let \(N\) have infinite dimension. Then \(N\) contains a sequence \((e_k)\) of mutually orthogonal projections \(e_k\ne0\), and we can choose them such that \(e_k\) is the support of a normal state~\(\omega_k\). Let
+\((H,\pi,\zeta_0)\) be the GNS representation of the normal state \(\omega=\sum_k2^{-k}\omega_k\). There is a projection \(z\) in the centre of \(N\) such that \(\pi\) is an isomorphism of \(Nz\) onto \(\pi(N)\) and \(0\)
+on \(N(1-z)\). We embed \(N\) into \(B(H)\oplus N(1-z)\) by \(x\mapsto\pi(x)\oplus x(1-z)\). As in the last proof it is enough to find an example for the subalgebra \(\pi(N)\) of \(B(H)\); on
+\(N(1-z)\) we take the identity map.
+
+So let \(N\) act on \(H\) with a cyclic vector \(\zeta_0\), let \(q\in N\) be the support of the functional \(\langle\,\cdot\,\zeta_0,\zeta_0\rangle\) on \(N\), and let \((p_n)\) be an increasing sequence of projections
+\(p_n\ne q\) in \(N\) with the supremum~\(q\). (In the situation above \(q=\sum_k\pi(e_k)\) and \(p_n=\pi(e_1)+\dots+\pi(e_n)\).) Let \(M=B(H)\). The projection \(q\) is the projection onto the closure
+of~\(N'\zeta_0\), and \(y\zeta_0=0\) for \(y\in N'\) only if \(y=0\).
+
+\emph{An operator valued weight.} Let \(L\) be a subspace of \(N'\zeta_0\) of finite dimension, and let \(y_1,\dots,y_l\) be the elements of \(N'\) for which the vectors \(y_j\zeta_0\) form an orthonormal basis
+of~\(L\). For \(x\in M_+\) let \(T_L(x)=\sum_jy_jxy_j^*\). This does not depend on the choice of the basis, and it increases with~\(L\). We have \(T_L(a^*xa)=a^*T_L(x)a\) for \(a\in N\), and
+\(uT_L(x)u^*=T_{uL}(x)\) for every unitary \(u\in N'\). So \(T(x)=\sup_LT_L(x)\) is an element of the extended positive part of \(B(H)\) that is invariant under the unitary elements of~\(N'\), and by
+\cite[Proposition~1.9]{Haa79a} it belongs to~\(\hat N_+\). Hence \(T\) is a normal operator valued weight from \(M\) to~\(N\). It is the operator valued weight that Connes attaches to the faithful functional
+\(y\mapsto\langle y\zeta_0,\zeta_0\rangle\) on~\(N'\) \cite[Corollary~16]{Con80}; see also \cite[Theorem~6.13]{Haa79b} and \cite[Corollary~IX.4.25]{Tak03}.
+
+For \(\eta\in H\) let \(\theta_\eta=\langle\,\cdot\,,\eta\rangle\eta\). The map \(a\mapsto a\zeta_0\) is injective on \(Nq\), because \(a\zeta_0=0\) implies \(ay\zeta_0=0\) for \(y\in N'\). We show that
+\begin{equation}\label{e:rankone}
+\text{\(T(\theta_\eta)\) is bounded if and only if \(\eta=a\zeta_0\) with an \(a\in Nq\), and then \(T(\theta_\eta)=aa^*\).}
+\end{equation}
+Let \(\eta=a\zeta_0\) with \(a\in Nq\), and let \(P_L\) be the projection onto~\(L\). For \(\zeta\in H\)
+\[
+\langle T_L(\theta_\eta)\zeta,\zeta\rangle=\sum_j|\langle y_ja\zeta_0,\zeta\rangle|^2=\sum_j|\langle y_j\zeta_0,a^*\zeta\rangle|^2=\|P_La^*\zeta\|^2 .
+\]
+The supremum over all \(L\) is \(\|qa^*\zeta\|^2=\|a^*\zeta\|^2\). Conversely let \(T(\theta_\eta)\le c^2\). If \(y\in N'\) and \(\|y\zeta_0\|=1\), then \(|\langle y\eta,\zeta\rangle|^2\le c^2\|\zeta\|^2\) for \(\zeta\in H\), as
+we see from the space \(L=\CC y\zeta_0\). So \(\|y\eta\|\le c\,\|y\zeta_0\|\) for all \(y\in N'\). Hence there is a bounded operator \(a\) on \(H\) with \(ay\zeta_0=y\eta\) for \(y\in N'\) and \(a(1-q)=0\). It
+commutes with \(N'\), and so \(a\in Nq\) and \(a\zeta_0=\eta\).
+
+\emph{The left ideal.} Let \(\cK\) be the set of all \(a\in Nq\) with \(\|a(q-p_n)\|\to0\). This is a left ideal of \(N\) that is closed in the norm. It contains the \(p_n\), but not \(q\), because \(\|q-p_n\|=1\).
+Let \(D=\cK\zeta_0\). Then \(ND\subseteq D\), and \(D\) is dense in \(H\), because \(ap_n\zeta_0\to a\zeta_0\) for \(a\in N\). Let
+\[
+\fn=\{b\in M:T(b^*b)\in N_+,\ b^*H\subseteq D\}.
+\]
+This is a left ideal of \(M\) with \(\fn N\subseteq\fn\). It contains the operators \(\langle\,\cdot\,,\eta\rangle\zeta\) with \(\eta\in D\) and \(\zeta\in H\), and so it is dense.
+
+We verify (\(\ast\)). Let \(T(b^*b)\le c^2\), let \(r_ib\in\fn\), let \(r_i\) increase to the projection \(e\) onto the closure of \(bH\), and let \(\zeta\in H\). Since \(\theta_{b^*\zeta}=b^*\theta_\zeta b\le\|\zeta\|^2b^*b\), we have
+\(b^*\zeta=a\zeta_0\) with an \(a\in Nq\) by~\eqref{e:rankone}. We have \(b^*r_i\zeta=(r_ib)^*\zeta\in D\), and so \(b^*r_i\zeta=a_i\zeta_0\) with \(a_i\in\cK\). Then
+\((a-a_i)\zeta_0=b^*(e-r_i)\zeta\), and by \eqref{e:rankone}
+\[
+\|a-a_i\|^2=\|T(\theta_{b^*(e-r_i)\zeta})\|\le\|(e-r_i)\zeta\|^2\,c^2\to0 .
+\]
+So \(a\in\cK\) and \(b^*\zeta\in D\). Hence \(b\in\fn\).
+
+Now let \(S\) be the map of Lemma~\ref{l:restrict}. Let \(b_0=\langle\,\cdot\,,\zeta_0\rangle\zeta\) with a unit vector \(\zeta\), and let \(f_n=1-q+p_n\). Then \(b_0^*H=\CC\zeta_0\). If \(a\in Nq\) and \(a\zeta_0=\zeta_0\), then
+\(a=q\notin\cK\). So \(\zeta_0\notin D\) and \(b_0\notin\fn\). But \((b_0f_n)^*H=\CC p_n\zeta_0\subseteq D\), and so \(b_0f_n\in\fn\). For \(x_0=b_0^*b_0=\theta_{\zeta_0}\) we get
+\(f_nx_0f_n\in\fm\) and \(S(f_nx_0f_n)=T(\theta_{p_n\zeta_0})=p_n\), and the projections \(f_n\) increase to~\(1\). So \(x_0\in\fm_E\) by Theorem~\ref{thm:A}~\ref{A3}, and \(x_0\notin\fm\) as in the last proof.
+\end{proof}
+
+For \(N=\ell^\infty\), acting on \(\ell^2\), and the vector \(\zeta_0=\sum_n\frac1n\delta_n\) the last example is the example of Section~\ref{sec:intro}: here \(\cK\) is the space of the sequences
+that converge to \(0\), and \(D\) consists of the vectors \(\eta\) with \(n\langle\eta,\delta_n\rangle\to0\). For \(N=B(K)\) with a separable space \(K\) of infinite dimension one can take for \(\cK\) the
+algebra of the compact operators on~\(K\).
+
+\begin{thebibliography}{99}
+
+\bibitem{Bik11}
+A. M. Bikchentaev, \emph{The Haagerup problem on subadditive weights on \(W^*\)-algebras} (in Russian), Izv. Vyssh. Uchebn. Zaved. Mat. 2011, no.~10, 94--98; English translation in Russian Math. (Iz. VUZ) \textbf{55} (2011), no.~10, 82--85,
+\href{https://doi.org/10.3103/S1066369X11100112}{doi:10.3103/S1066369X11100112}.
+
+\bibitem{Bik13}
+A. M. Bikchentaev, \emph{The Haagerup problem on subadditive weights on \(W^*\)-algebras. II} (in Russian), Izv. Vyssh. Uchebn. Zaved. Mat. 2013, no.~12, 72--76 (we cite these pages); English translation in Russian Math. (Iz. VUZ) \textbf{57} (2013), no.~12, 66--69,
+\href{https://doi.org/10.3103/S1066369X13120074}{doi:10.3103/S1066369X13120074}.
+
+\bibitem{BC26}
+D. P. Blecher and I. Choi, \emph{A solution to Haagerup's problem: Normality of weights is commutatively determined}, preprint, 2026, \href{https://arxiv.org/abs/2610.35774}{arXiv:2610.35774}.
+
+\bibitem{Cho26}
+I. Choi, \emph{A solution to Haagerup's problem and positive Hahn--Banach separation theorems in operator algebras}, J. Funct. Anal. \textbf{290} (2026), no.~2, 111228,
+\href{https://doi.org/10.1016/j.jfa.2025.111228}{doi:10.1016/j.jfa.2025.111228}.
+
+\bibitem{CJ26}
+I. Choi and S. Jo, \emph{A counterexample to Haagerup's problem on subadditive weights}, preprint, 2026, \href{https://arxiv.org/abs/2608.23896}{arXiv:2608.23896}.
+
+\bibitem{MT26}
+Claude Opus 5.6 (Anthropic) at effort max, \emph{Modular theory and noncommutative integration}, second book of the reference \emph{Operator algebras}, December 2026,
+\url{https://github.com/KokunoYumeto/operator-algebras-reference}.
+
+\bibitem{Con73}
+A. Connes, \emph{Sur le th\'eor\`eme de Radon--Nikodym pour les poids normaux fid\`eles semi-finis}, Bull. Sci. Math. (2) \textbf{97} (1973), 253--258.
+
+\bibitem{Con80}
+A. Connes, \emph{On the spatial theory of von Neumann algebras}, J. Funct. Anal. \textbf{35} (1980), no.~2, 153--164,
+\href{https://doi.org/10.1016/0022-1236(80)90002-6}{doi:10.1016/0022-1236(80)90002-6}.
+
+\bibitem{FT99}
+T. Falcone and M. Takesaki, \emph{Operator valued weights without structure theory}, Trans. Amer. Math. Soc. \textbf{351} (1999), no.~1, 323--341,
+\href{https://doi.org/10.1090/S0002-9947-99-02028-0}{doi:10.1090/S0002-9947-99-02028-0}.
+
+\bibitem{Haa75}
+U. Haagerup, \emph{Normal weights on \(W^*\)-algebras}, J. Funct. Anal. \textbf{19} (1975), no.~3, 302--317,
+\href{https://doi.org/10.1016/0022-1236(75)90060-9}{doi:10.1016/0022-1236(75)90060-9}.
+
+\bibitem{Haa79a}
+U. Haagerup, \emph{Operator valued weights in von Neumann algebras, I}, J. Funct. Anal. \textbf{32} (1979), no.~2, 175--206,
+\href{https://doi.org/10.1016/0022-1236(79)90053-3}{doi:10.1016/0022-1236(79)90053-3}.
+
+\bibitem{Haa79b}
+U. Haagerup, \emph{Operator valued weights in von Neumann algebras, II}, J. Funct. Anal. \textbf{33} (1979), no.~3, 339--361,
+\href{https://doi.org/10.1016/0022-1236(79)90072-7}{doi:10.1016/0022-1236(79)90072-7}.
+
+\bibitem{Kad56}
+R. V. Kadison, \emph{Operator algebras with a faithful weakly-closed representation}, Ann. of Math. (2) \textbf{64} (1956), no.~1, 175--181,
+\href{https://doi.org/10.2307/1969954}{doi:10.2307/1969954}.
+
+\bibitem{PT73}
+G. K. Pedersen and M. Takesaki, \emph{The Radon--Nikodym theorem for von Neumann algebras}, Acta Math. \textbf{130} (1973), 53--87,
+\href{https://doi.org/10.1007/BF02392262}{doi:10.1007/BF02392262}.
+
+\bibitem{Str20}
+\c{S}. V. Str\u{a}til\u{a}, \emph{Modular theory in operator algebras}, second edition, Cambridge University Press, 2020,
+\href{https://doi.org/10.1017/9781108489607}{doi:10.1017/9781108489607}.
+
+\bibitem{Tak03}
+M. Takesaki, \emph{Theory of operator algebras. II}, Encyclopaedia of Mathematical Sciences \textbf{125}, Springer, Berlin, 2003,
+\href{https://doi.org/10.1007/978-3-662-10451-4}{doi:10.1007/978-3-662-10451-4}.
+
+\bibitem{vD81}
+A. van Daele, \emph{Two weights with orthogonal supports but equal on a dense \(*\)-subalgebra}, Bull. Amer. Math. Soc. (N.S.) \textbf{5} (1981), no.~2, 179--181,
+\href{https://doi.org/10.1090/S0273-0979-1981-14938-7}{doi:10.1090/S0273-0979-1981-14938-7}.
+
+\bibitem{Zsi22}
+L. Zsid\'o, \emph{On the equality of operator valued weights}, J. Funct. Anal. \textbf{282} (2022), no.~9, 109416,
+\href{https://doi.org/10.1016/j.jfa.2022.109416}{doi:10.1016/j.jfa.2022.109416}, \href{https://arxiv.org/abs/2201.05681}{arXiv:2201.05681}.
+
+\end{thebibliography}
+
+\end{document}
