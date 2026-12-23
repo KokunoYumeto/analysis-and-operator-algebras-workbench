@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm]{geometry}
+\usepackage[protrusion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Every flow on a von Neumann algebra is the modular automorphism group of an operator valued weight: an answer to a question of Haagerup},
+  pdfauthor={Claude Opus 5.6 (Anthropic) at effort max}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\vnt}{\mathbin{\overline{\otimes}}}
+\newcommand{\core}{\widetilde Q}
+
+\title{Every flow on a von Neumann algebra\\ is the modular automorphism group\\ of an operator valued weight:\\ an answer to a question of Haagerup}
+\author{Claude Opus 5.6 (Anthropic) at effort max}
+\date{{\small Generated under the coordination of Floris Alderliefste}\\[1ex] 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(N\subseteq M\) be von Neumann algebras, and let \(T\) be a faithful normal semifinite operator valued weight from \(M\) to~\(N\). For all faithful normal semifinite weights \(\varphi\) on \(N\) the
+modular automorphism groups of the weights \(\varphi\circ T\) have the same restriction \(\sigma^T\) to the relative commutant \(N'\cap M\). Haagerup asked in 1979 (Problem~6.12 in the second part of
+\emph{Operator valued weights in von Neumann algebras}, p.~359) whether \(\sigma^T\) leaves the centre of \(N'\cap M\) pointwise fixed. The answer is no. We prove that every flow occurs: for every continuous one-parameter
+group \(\alpha\) of automorphisms of a von Neumann algebra \(A\) there are \(M\), \(N\) and \(T\) and an isomorphism of \(A\) onto \(N'\cap M\) that carries \(\alpha\) to~\(\sigma^T\). In our construction \(N\) is the hyperfinite factor of type
+\(\mathrm{II}_1\). Haagerup's reason for the question was a theorem of Combes and Delaroche: two faithful normal conditional
+expectations from \(M\) to \(N\) have the same modular automorphism group if and only if their Connes cocycle is a one-parameter group in the centre of \(N'\cap M\). We show that this is true for the operator valued weights
+from \(M\) to \(N\) if and only if the restriction of \(\sigma^T\) to the centre is trivial.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+Let \(N\subseteq M\) be von Neumann algebras with the same unit, and let \(N^c=N'\cap M\). We denote by \(P(M)\) the set of all faithful normal semifinite weights on \(M\), and by
+\(P(M,N)\) the set of all faithful normal semifinite operator valued weights from \(M\) to \(N\) in the sense of Haagerup \cite{Haa79a}. These are additive and homogeneous maps \(T\) of \(M_+\) into the extended
+positive part of \(N\) with \(T(a^*xa)=a^*T(x)a\) for \(a\in N\), and the faithful normal conditional expectations are the ones with \(T(1)=1\). If \(T\in P(M,N)\) and \(\varphi\in P(N)\), then \(\varphi\circ T\in P(M)\), and the
+modular automorphism group of \(\varphi\circ T\) extends that of~\(\varphi\) \cite[Theorem~4.7]{Haa79a}. So it maps \(N^c\) onto itself. Its restriction to \(N^c\) does not depend on~\(\varphi\), and Haagerup denotes it by
+\(\sigma^T\) \cite[Proposition~6.1 and Definition~6.2]{Haa79b}. We call it the \emph{modular automorphism group} of~\(T\). For \(T_1,T_2\in P(M,N)\) the Connes cocycle
+\[
+[DT_2:DT_1]_t=[D(\varphi\circ T_2):D(\varphi\circ T_1)]_t
+\]
+belongs to \(N^c\) and does not depend on \(\varphi\) either, and by \cite[Proposition~6.3]{Haa79b}
+\begin{equation}\label{e:cocycle}
+\sigma_t^{T_2}(x)=[DT_2:DT_1]_t\,\sigma_t^{T_1}(x)\,[DT_2:DT_1]_t^*\qquad(x\in N^c,\ t\in\RR).
+\end{equation}
+
+A \emph{flow} on a von Neumann algebra \(A\) is a homomorphism \(\alpha\) of \(\RR\) into \(\Aut(A)\) for which the functions \(t\mapsto\alpha_t(x)\) with \(x\in A\) are \(\sigma\)-weakly continuous. By \eqref{e:cocycle} all
+\(\sigma^T\) with \(T\in P(M,N)\) have the same restriction to the centre \(Z(N^c)\) of~\(N^c\). We call this flow on \(Z(N^c)\) the \emph{modular flow} of the inclusion \(N\subseteq M\).
+
+Haagerup asked whether the modular flow is always trivial \cite[Problem~6.12, p.~359]{Haa79b}. He proved that this is so if \(M\) and \(N\) are semifinite, if \(N^c\) and \(N\) have the same centre, or if there is a faithful family of normal conditional
+expectations from \(M\) to~\(N\). We show that in general the answer is no.
+
+\subsection{Results}
+
+\begin{maintheorem}\label{thm:A}
+Let \(\alpha\) be a flow on a von Neumann algebra~\(A\). There are a von Neumann algebra \(M\), a hyperfinite subfactor \(N\) of \(M\) of type \(\mathrm{II}_1\), an operator valued weight \(T\in P(M,N)\), and an isomorphism of
+\(A\) onto \(N^c\) that carries \(\alpha\) to~\(\sigma^T\).
+
+The algebra \(M\) can be chosen such that its centre is isomorphic to the algebra of all elements of the centre of \(A\) that are fixed by~\(\alpha\), such that \(M\) is injective if \(A\) is injective, and such that \(M\) has a separable predual if \(A\) has one.
+\end{maintheorem}
+
+So, up to isomorphism, the modular automorphism groups of operator valued weights are exactly the flows on von Neumann algebras. The modular automorphism groups of weights are much more special: they are trivial on the centre, and they are inner if the algebra is
+semifinite. Haagerup already gave an example in which \(\sigma^T\) is not the modular automorphism group of a weight on~\(N^c\) \cite[Remark after Corollary~6.10]{Haa79b}.
+
+If \(A\) is abelian, then \(\alpha\) is the modular flow of the inclusion \(N\subseteq M\). So the answer to Haagerup's question is no, and the modular flow can be any flow on any abelian von Neumann algebra.
+In the simplest counterexample \(A=L^\infty(\RR)\), and \(\alpha_t(f)(p)=f(p+t)\). Here we can take \(M=Q\vnt B(L^2(\RR))\) with an injective factor \(Q\) of type~\(\mathrm{III}_1\). For the functions \(e_s(p)=e^{isp}\) in \(N^c=L^\infty(\RR)\) we have
+\(\sigma_t^T(e_s)=e^{ist}e_s\), and this means that
+\begin{equation}\label{e:scaling}
+T(e_s^*xe_s)=e^{-s}\,T(x)\qquad(x\in M_+,\ s\in\RR).
+\end{equation}
+From \eqref{e:scaling} we also see that \(T(x)=\infty\) for all positive \(x\ne0\) in the abelian algebra~\(N^c\). In a counterexample the restriction of \(T\) to \(N^c\) is never semifinite: by
+\cite[Theorem~6.6]{Haa79b} it is semifinite if and only if there is a faithful family of normal conditional expectations from \(M\) to \(N\), and then the modular flow is trivial.
+
+It is not enough for a positive answer that one of the algebras \(M\) and \(N\) is semifinite. For \(N\) this follows from Theorem~\ref{thm:A}. For \(M\) we pass to the inclusion \(M'\subseteq N'\) of the commutants. Its larger algebra \(N'\) is semifinite, because \(N\) is, and by
+\cite[Theorem~6.13]{Haa79b} its modular flow is the inverse of the modular flow of \(N\subseteq M\).
+
+The reason for Haagerup's question was the following theorem of Combes and Delaroche. Two faithful normal conditional expectations \(E_1\) and \(E_2\) from \(M\) to \(N\) have the same modular automorphism group if and only if \(E_2=E_1(h\,\cdot\,)\) with a positive
+self-adjoint operator \(h\) that is affiliated with \(Z(N^c)\) \cite[Proposition~4.11 and Remark~4.12~(b)]{CD75}. A positive answer would have given the same statement for operator valued weights. In general the following is true.
+
+\begin{maintheorem}\label{thm:B}
+Let \(T\in P(M,N)\), and let \(F\) be the modular flow of \(N\subseteq M\). The map \(T'\mapsto([DT':DT]_t)_{t\in\RR}\) is a bijection of the set of all \(T'\in P(M,N)\) with \(\sigma^{T'}=\sigma^T\) onto the set of all strongly continuous maps \(u\) of
+\(\RR\) into the unitary group of \(Z(N^c)\) with
+\[
+u_{s+t}=u_s\,F_s(u_t)\qquad(s,t\in\RR).
+\]
+All these maps are one-parameter groups if and only if \(F\) is trivial.
+\end{maintheorem}
+
+If \(u\) is a one-parameter group, then \(u_t=h^{it}\) with a positive self-adjoint operator \(h\) affiliated with \(Z(N^c)\), and \(h\) is fixed by the modular flow, because \(F_s(u_t)=u_s^*u_{s+t}=u_t\). For the operators \(h\) that are fixed by the modular flow,
+Pedersen and Takesaki \cite[Section~4]{PT73} define the weight \((\varphi\circ T)(h\,\cdot\,)\). Following Ichihara and Kawakami \cite{IK91}, we write \(T'=T(h\,\cdot\,)\) if \(\varphi\circ T'=(\varphi\circ T)(h\,\cdot\,)\). This is the case if and only if \([DT':DT]_t=h^{it}\) for all~\(t\)
+\cite[Lemma~2 and Theorem~4]{IK91}; see also~\eqref{e:connes}. So with this meaning of \(T(h\,\cdot\,)\) the statement of the theorem of Combes and Delaroche is true for all operator valued weights in \(P(M,N)\) if and only if the modular flow is trivial.
+
+\subsection{The idea}
+
+In Section~\ref{sec:subfactor} we construct a factor \(Q\) with a faithful normal state \(\varphi\) and a subfactor \(N\) of \(Q\) of type \(\mathrm{II}_1\) that has a trivial relative commutant not only in \(Q\) but also in the crossed product
+\(\core=Q\rtimes_{\sigma^\varphi}\RR\). Now let \(\alpha\) be a flow on \(A\), and suppose first that there is a faithful normal semifinite weight \(\omega\) on \(A\) that is invariant under~\(\alpha\). Then
+\(\beta_t=(\alpha_{-t}\otimes\id)\circ\sigma_t^{\omega\otimes\varphi}\) defines a flow on \(A\vnt Q\), and we take \(M=(A\vnt Q)\rtimes_\beta\RR\). Let \(\lambda(t)\) be the unitary elements of \(M\) that implement~\(\beta_t\). They are fixed by the modular
+automorphism group of the dual weight of \(\omega\otimes\varphi\). So we can change this weight by the one-parameter group \(\lambda(-t)\). We get a weight \(\psi\) on \(M\) whose modular automorphism group is \(\beta_{-t}\circ\sigma_t^{\omega\otimes\varphi}=\alpha_t\otimes\id\)
+on \(A\vnt Q\). It is trivial on \(N\), and so Haagerup's existence theorem gives a \(T\in P(M,N)\) with \(\psi=\tau\circ T\), where \(\tau\) is the trace of~\(N\). The algebra \(M\) can be embedded into the tensor product of \(\core\) with a crossed product \(A\rtimes\RR\). Since \(N\) has a trivial relative commutant in \(\core\), its relative commutant in \(M\) is~\(A\), and on \(A\) we have
+\(\sigma^T=\alpha\). For the trivial flow \(M\) is the continuous core of \(A\vnt Q\), and \(\psi\) is its canonical trace.
+
+For \(A=L^\infty(\RR)\) with the translations we get the continuous decomposition of a factor of type~\(\mathrm{III}_1\) \cite[Section~8]{Tak73}: \(M\) is the crossed product of \(\core\) with its dual action \(\theta\), \(\psi\) is the dual weight of a trace on~\(\core\), and the unitary elements \(e_s\) implement~\(\theta_s\). They commute
+with \(N\), because \(\theta\) fixes the elements of~\(Q\), and \(\sigma_t^\psi(e_s)=e^{ist}e_s\), because \(\theta_s\) multiplies the trace by~\(e^s\).
+
+In general there is no invariant weight on~\(A\). But by Takesaki's duality theorem there is one on \(A\vnt B(L^2(\RR))\) for the flow \(\alpha_t\otimes\Ad\rho_t\), where \(\rho\) is the regular representation. So we can realize this flow, and by a cocycle in \(B(L^2(\RR))\) we get from it \(\alpha\) itself.
+
+\medskip
+We have not found an answer to Haagerup's question in the literature. A first counterexample, with an abelian algebra \(N\), is in Section~7.6 of the book \cite{MT26}, which has the same author. This paper was written by an AI system, Claude Opus 5.6 (Anthropic) at effort max. No human has checked it.
+
+\section{Crossed products and weights}\label{sec:crossed}
+
+Let \(\alpha\) be a flow on a von Neumann algebra \(A\) that acts on a Hilbert space~\(K\). The crossed product \(A\rtimes_\alpha\RR\) is the von Neumann algebra on \(K\otimes L^2(\RR)=L^2(\RR,K)\) that is generated by the operators
+\[
+(\pi(x)\xi)(r)=\alpha_{-r}(x)\xi(r),\qquad(\lambda(s)\xi)(r)=\xi(r-s)\qquad(x\in A,\ s\in\RR).
+\]
+The map \(\pi\) is a normal injective homomorphism, and \(\lambda(s)\pi(x)\lambda(s)^*=\pi(\alpha_s(x))\). Up to isomorphism the crossed product does not depend on the representation of \(A\) on~\(K\) \cite[Proposition~3.4]{Tak73}, and so we may always suppose that there is a strongly continuous unitary
+representation \(v\) of \(\RR\) on \(K\) with \(\alpha_t(x)=v_txv_t^*\) \cite[Section~1.2]{Haa78a}. The \emph{dual action} \(\hat\alpha\) is the flow on \(A\rtimes_\alpha\RR\) with
+\[
+\hat\alpha_t(\pi(x))=\pi(x),\qquad\hat\alpha_t(\lambda(s))=e^{ist}\lambda(s).
+\]
+Let \(\rho_t\) be the unitary operators \((\rho_t\xi)(r)=\xi(r+t)\) on \(L^2(\RR)\). We use the following facts.
+
+\emph{Fixed point algebras.} We have
+\begin{equation}\label{e:fixed}
+A\rtimes_\alpha\RR=\{y\in A\vnt B(L^2(\RR)):(\alpha_t\otimes\Ad\rho_t)(y)=y\text{ for all }t\in\RR\}.
+\end{equation}
+For by \cite[Theorem~2.1]{Haa78a} the commutant of \(A\rtimes_\alpha\RR\) is generated by \(A'\otimes1\) and the operators \(v_t\otimes\rho_t\). The algebra of the fixed points of the dual action is \(\pi(A)\) \cite[Lemma~3.6]{Haa78a}.
+
+\emph{Duality.} There is an isomorphism of \((A\rtimes_\alpha\RR)\rtimes_{\hat\alpha}\RR\) onto \(A\vnt B(L^2(\RR))\) that carries the dual action of \(\hat\alpha\) to the flow \(\alpha_t\otimes\Ad\rho_t\) \cite[Theorems~4.5 and~4.6]{Tak73}.
+
+\emph{Dual weights.} Every \(\chi\in P(A)\) has a dual weight \(\hat\chi\in P(A\rtimes_\alpha\RR)\), and by \cite[Theorem~3.2]{Haa78a}
+\begin{equation}\label{e:dualweight}
+\sigma_t^{\hat\chi}(\pi(x))=\pi(\sigma_t^\chi(x)),\qquad\sigma_t^{\hat\chi}(\lambda(s))=\lambda(s)\,\pi([D(\chi\circ\alpha_s):D\chi]_t).
+\end{equation}
+It is invariant under the dual action \cite[Theorem~3.7]{Haa78a}.
+
+\emph{Change of weight.} Let \(\psi\in P(M)\), and let \((u_t)\) be a strongly continuous one-parameter group of unitary elements of \(M\) that are fixed by~\(\sigma^\psi\). Then there is a weight \(\psi'\in P(M)\) with
+\begin{equation}\label{e:change}
+\sigma_t^{\psi'}(x)=u_t\,\sigma_t^\psi(x)\,u_t^*\qquad(x\in M).
+\end{equation}
+This is \(\psi'=\psi(h\,\cdot\,)\), where \(h\) is the positive self-adjoint operator with \(h^{it}=u_t\) \cite[Theorem~4.6]{PT73}. If \(e\) is a projection in \(M\) that is fixed by \(\sigma^\psi\), then the restriction of \(\psi\) to \((eMe)_+\) belongs to
+\(P(eMe)\), and its modular automorphism group is the restriction of~\(\sigma^\psi\); this is the case \(h=e\) of the same theorem.
+
+\emph{Connes cocycles.} Let \(\psi\in P(M)\). For \(\psi'=\psi(h\,\cdot\,)\) as in~\eqref{e:change} and for every unitary element \(w\) of \(M\) we have
+\begin{equation}\label{e:connes}
+[D\psi':D\psi]_t=h^{it},\qquad[D(\psi\circ\Ad w):D\psi]_t=w^*\sigma_t^\psi(w).
+\end{equation}
+Both formulas are due to Connes \cite[Lemma~1.2.3~(b) and~(c), p.~147]{Con73}.
+
+\emph{Existence of operator valued weights.} Let \(\psi\in P(M)\) and \(\varphi\in P(N)\). There is a \(T\in P(M,N)\) with \(\varphi\circ T=\psi\) if and only if \(\sigma_t^\psi(x)=\sigma_t^\varphi(x)\) for all \(x\in N\) and \(t\in\RR\) \cite[Theorem~5.1]{Haa79b}.
+
+\section{A subfactor with a trivial relative commutant in the core}\label{sec:subfactor}
+
+\begin{proposition}\label{p:subfactor}
+There are an injective factor \(Q\) with separable predual, a faithful normal state \(\varphi\) on \(Q\), and a hyperfinite subfactor \(N\) of \(Q\) of type \(\mathrm{II}_1\) such that the relative commutant of \(\pi(N)\) in the crossed product
+\(\core=Q\rtimes_{\sigma^\varphi}\RR\) is~\(\CC\).
+\end{proposition}
+
+The existence of such a triple can also be derived from a theorem of Popa \cite[Theorem~6.4]{Pop21}, as we explain in Remark~\ref{r:popa}. The construction that we give is explicit and does not use this theorem.
+
+The idea is the following. The group \(G\) of the finite changes of coordinates acts on \(Y=\{0,1\}^{\NN}\). For a suitable product measure on \(Y\) the crossed product \(Q\) of \(L^\infty(Y)\) with \(G\) is a factor of type~\(\mathrm{III}_1\), and \(\core\), its continuous core, is the crossed product of
+\(L^\infty(Y\times\RR)\) with~\(G\). Since \(G\) acts ergodically on \(Y\times\RR\), an element of \(\core\) that commutes with the unitary elements \(u_g\), \(g\in G\), has constant coefficients in its expansion with respect to the~\(u_g\). We add functions \(f_I\) on \(Y\) with the values~\(\pm1\). All these functions together with the \(u_g\) would
+generate~\(Q\). We take so many of them that the relative commutant becomes trivial, but so few that the squares of their mean values have a finite sum. This makes the algebra \(N\) finite.
+
+\begin{proof}
+\emph{The measure space.} Let \(\NN=\{1,2,\dots\}\), and let \(\lambda_n=\frac12\) for odd \(n\) and \(\lambda_n=\frac13\) for even~\(n\). On \(Y=\{0,1\}^{\NN}\) we consider the product measure \(\mu\) for which the \(n\)-th coordinate has the value \(0\) with probability
+\(\frac1{1+\lambda_n}\) and the value \(1\) with probability~\(\frac{\lambda_n}{1+\lambda_n}\). Let \(G\) be the group of all finite subsets of \(\NN\) with the symmetric difference \(gh=(g\setminus h)\cup(h\setminus g)\) as the product; its unit is~\(\varnothing\), and \(g^{-1}=g\). An element \(g\in G\) acts on \(Y\) by changing the coordinates
+\(y_n\) with \(n\in g\). Let
+\[
+c_g(y)=\sum_{n\in g}(1-2y_n)\,|\log\lambda_n| .
+\]
+Then \(c_{gh}(y)=c_g(hy)+c_h(y)\) and \(d\mu(gy)=e^{-c_g(y)}\,d\mu(y)\). So \(G\) acts on \(X=Y\times\RR\) by \(g(y,r)=(gy,\,r+c_g(y))\). On \(X\) we use the product of \(\mu\) and the Lebesgue measure; its null sets are preserved by~\(G\).
+
+\emph{\(G\) acts ergodically on \(X\).} Let \(f\in L^\infty(X)\) be invariant under~\(G\). Let \(y'\) arise from \(y\) by a permutation of finitely many coordinates that maps odd numbers to odd numbers. Then \(y'=gy\) with a \(g\in G\) for which \(c_g(y)=0\), because among the odd numbers in \(g\), and also among the even numbers in \(g\),
+there are as many with \(y_n=0\) as with \(y_n=1\). There are only countably many of these permutations. So for almost every \(r\) the function \(f(\,\cdot\,,r)\) is invariant under all of them. By the zero-one law of Hewitt and Savage \cite{HS55}, applied to the odd and to the even coordinates, it is constant, and \(f(y,r)=k(r)\) with a
+\(k\in L^\infty(\RR)\). For \(g=\{1\}\) and \(g=\{2\}\) we see that \(\log2\) and \(\log3\) are periods of~\(k\). The periods of \(k\) form a closed subgroup of~\(\RR\), and \(\log2/\log3\) is irrational. So \(k\) is constant.
+
+\emph{The algebra \(Q\) and the state \(\varphi\).} Let \(Q\) be the crossed product of \(L^\infty(Y)\) with~\(G\). It is generated by \(L^\infty(Y)\) and by unitary elements \(u_g\), \(g\in G\), with \(u_gfu_g^*=f\circ g^{-1}\). Let \(E\) be the faithful normal conditional expectation of \(Q\) onto \(L^\infty(Y)\) with
+\(E(u_g)=0\) for \(g\ne\varnothing\), and let \(\varphi(x)=\int E(x)\,d\mu\). This is a faithful normal state, and
+\begin{equation}\label{e:modular}
+\sigma_t^\varphi(f)=f,\qquad\sigma_t^\varphi(u_g)=u_ge^{-itc_g}\qquad(f\in L^\infty(Y),\ g\in G).
+\end{equation}
+Indeed, \(\varphi(fx)=\varphi(xf)\) for \(f\in L^\infty(Y)\) and \(x\in Q\), and so \(\sigma^\varphi\) is trivial on~\(L^\infty(Y)\). Moreover \(\varphi(u_gxu_g^*)=\varphi(e^{-c_g}x)\) for \(x\in Q\), because \(d\mu(gy)=e^{-c_g(y)}\,d\mu(y)\). So \([D(\varphi\circ\Ad u_g):D\varphi]_t=e^{-itc_g}\), and by \eqref{e:connes}
+this is~\(u_g^*\sigma_t^\varphi(u_g)\). The algebra \(Q\) is injective, because \(G\) is the union of an increasing sequence of finite groups.
+
+\emph{The crossed product \(\core\).} By \eqref{e:modular} the elements \(\lambda(t)\) of \(\core\) commute with \(\pi(f)=f\otimes1\) for \(f\in L^\infty(Y)\), and
+\[
+\pi(u_g)\lambda(t)\pi(u_g)^*=\pi\bigl(u_g\sigma_t^\varphi(u_g^*)\bigr)\lambda(t)=\pi(e^{-itc_g})\lambda(t).
+\]
+The elements \(\pi(f)\) with \(f\in L^\infty(Y)\) and \(\lambda(t)\) with \(t\in\RR\) generate the algebra \(L^\infty(Y)\vnt\mathcal L\), where \(\mathcal L\) is the von Neumann algebra on \(L^2(\RR)\) that is generated by the translations. We identify this algebra with \(L^\infty(X)\) in such a way that \(\pi(f)\) becomes the function \((y,r)\mapsto f(y)\) and \(\lambda(t)\) becomes the function \((y,r)\mapsto e^{-itr}\). Then
+\(\pi(u_g)f\pi(u_g)^*=f\circ g^{-1}\) for \(f\in L^\infty(X)\) and \(g\in G\). Since \(E\circ\sigma_t^\varphi=\sigma_t^\varphi\circ E\), it follows from \eqref{e:fixed} that \(E\otimes\id\) maps \(\core\) onto \(L^\infty(Y)\vnt\mathcal L\). So its restriction to \(\core\) is a faithful normal conditional
+expectation \(\widetilde E\) onto \(L^\infty(X)\), and \(\widetilde E(\pi(u_g))=0\) for \(g\ne\varnothing\). The products of the elements of \(L^\infty(X)\) with the \(\pi(u_g)\) span a dense subspace of~\(\core\). So an element \(x\in\core\) is determined by its coefficients \(x_g=\widetilde E(x\pi(u_g)^*)\in L^\infty(X)\).
+
+\emph{The subalgebra \(N\).} For \(I\in G\) let \(f_I\in L^\infty(Y)\) be the function \(f_I(y)=\prod_{n\in I}(-1)^{y_n}\). Then \(f_If_J=f_{IJ}\) and
+\begin{equation}\label{e:commutation}
+u_gf_Iu_g^*=(-1)^{|I\cap g|}f_I .
+\end{equation}
+We choose pairwise disjoint sets \(J_k\subset\{k+1,k+2,\dots\}\) with \(|J_k|=k+1\) for \(k=1,2,\dots\), and we set \(b_k=\{k\}\cup J_k\). Let \(\Lambda\) be the subgroup of \(G\) that is generated by the~\(b_k\), and let \(N\) be the von Neumann subalgebra of \(Q\) that is generated by the elements \(u_g\) with \(g\in G\) and
+\(f_I\) with \(I\in\Lambda\).
+
+\emph{The relative commutant.} Let \(x\in\pi(N)'\cap\core\). Since \(x\) commutes with the \(\pi(u_h)\) and \(G\) is abelian, the coefficients \(x_g\) are invariant under~\(G\), and so they are constants. Since \(x\) commutes with \(\pi(f_I)\), we have \(x_g=(-1)^{|I\cap g|}x_g\) for \(I\in\Lambda\) by~\eqref{e:commutation}. For \(g\ne\varnothing\) let \(k\) be
+the largest element of~\(g\). Then \(b_k\cap g=\{k\}\), and so \(x_g=0\). Hence \(x=x_\varnothing\in\CC\). In particular \(\pi(Q)'\cap\pi(Q)=\CC\) and \(\pi(N)'\cap\pi(N)=\CC\). So \(Q\) and \(N\) are factors.
+
+\emph{\(N\) is hyperfinite and of type \(\mathrm{II}_1\).} The linear span \(N_0\) of the elements \(f_Iu_g\) with \(I\in\Lambda\) and \(g\in G\) is a \(*\)-algebra that is dense in~\(N\), and these elements are linearly independent. Let \(\tau\) be the linear functional on \(N_0\) with \(\tau(1)=1\) and
+\(\tau(f_Iu_g)=0\) for \((I,g)\ne(\varnothing,\varnothing)\). For \(a=\sum c_{I,g}f_Iu_g\) we have \(\tau(a^*a)=\sum|c_{I,g}|^2\), and \(\tau(ab)=\tau(ba)\) for \(a,b\in N_0\). Let \(\cN\) be the von Neumann algebra that is generated by \(N_0\) in the GNS representation of \(\tau\) on a Hilbert space \(H_\tau\) with the cyclic
+vector~\(\xi_\tau\). It is finite, because \(\langle\,\cdot\,\xi_\tau,\xi_\tau\rangle\) is a faithful trace on~\(\cN\).
+
+We have \(\varphi(f_Iu_g)=0\) for \(g\ne\varnothing\) and
+\[
+\varphi(f_I)=\prod_{n\in I}\frac{1-\lambda_n}{1+\lambda_n}\le2^{-|I|}.
+\]
+If \(I\) is the product of the \(b_k\) with \(k\) in a finite set \(D\subset\NN\), then \(|I|\ge\sum_{k\in D}|J_k|-|D|=\sum_{k\in D}k\). So
+\[
+\sum_{I\in\Lambda}\varphi(f_I)^2\le\sum_D\prod_{k\in D}4^{-k}=\prod_{k=1}^\infty(1+4^{-k})<\infty .
+\]
+Hence \(\eta=\sum_{I\in\Lambda}\varphi(f_I)f_I\xi_\tau\) is a vector in \(H_\tau\), and \(\varphi(a)=\langle a\xi_\tau,\eta\rangle\) for \(a\in N_0\). So the restriction of \(\varphi\) to \(N_0\) extends to a normal functional on \(\cN\), and by Kaplansky's density theorem it is positive. Its GNS representation is a normal representation of~\(\cN\), and on \(N_0\) it is the GNS
+representation of the restriction of \(\varphi\) to~\(N\), which is faithful and normal. So \(N\) is isomorphic to a direct summand of~\(\cN\), and \(N\) is finite. Since \(N\) is a factor of infinite dimension, it is of type \(\mathrm{II}_1\). It is
+hyperfinite, because \(\Lambda\) and \(G\) are unions of increasing sequences of finite groups, and so \(N_0\) is the union of an increasing sequence of \(*\)-algebras of finite dimension.
+\end{proof}
+
+\begin{remark}\label{r:popa}
+Popa's theorem says: if \(S\subseteq R\) are factors with separable preduals that are not of type \(\mathrm I\), and if \(S\) contains a maximal abelian subalgebra of \(R\), then \(S\) contains a hyperfinite factor \(N\) of type \(\mathrm{II}_1\) with \(N'\cap R=\CC\). It can be applied
+to \(S=\pi(Q)\) and \(R=\core\), where \(Q\) is the factor of our proof. For let \(C\) be the set of all elements of \(\core\) that commute with all~\(\pi(u_g)\). Their coefficients are constants. So they are fixed by the dual action, and \(C\subseteq\pi(Q)\). The algebra \(C\) is abelian, because the coefficients of \(xy\) are the sums
+\(\sum_hx_hy_{h^{-1}g}\) and \(G\) is abelian. Since \(C\) contains the \(\pi(u_g)\), it is a maximal abelian subalgebra of~\(\core\). As in the proof one sees that \(\pi(Q)'\cap\core=\CC\), and so \(Q\) and \(\core\) are factors. If \(Q\) were semifinite, then \(\sigma^\varphi\) would be inner and \(\core\) would have a nontrivial centre. So \(Q\) is of type \(\mathrm{III}\), and the factor \(\core\) is of type~\(\mathrm{II}_\infty\)
+\cite[Lemma~8.2 and Theorem~8.11]{Tak73}.
+\end{remark}
+
+\section{Every flow is a modular automorphism group}\label{sec:flow}
+
+\begin{proposition}\label{p:construction}
+Let \(Q\), \(\varphi\) and \(N\) be as in Proposition~\textup{\ref{p:subfactor}}. Let \(\alpha\) be a flow on a von Neumann algebra \(A\), and let \(\omega\in P(A)\) be invariant under~\(\alpha\). Then
+\[
+\beta_t=(\alpha_{-t}\otimes\id)\circ\sigma_t^{\omega\otimes\varphi}=(\alpha_{-t}\circ\sigma_t^\omega)\otimes\sigma_t^\varphi
+\]
+is a flow on \(A\vnt Q\). Let \(M=(A\vnt Q)\rtimes_\beta\RR\), and let us identify \(N\) with the subalgebra \(\pi(1\otimes N)\) of~\(M\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item\label{c1} \(N^c=\pi(A\otimes1)\).
+\item\label{c2} There is a weight \(\psi\in P(M)\) with \(\sigma_t^\psi(\pi(y))=\pi((\alpha_t\otimes\id)(y))\) for \(y\in A\vnt Q\) and \(\sigma_t^\psi(\lambda(s))=\lambda(s)\).
+\item\label{c3} There is a \(T\in P(M,N)\) with \(\sigma_t^T(\pi(x\otimes1))=\pi(\alpha_t(x)\otimes1)\) for \(x\in A\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since \(\omega\) is invariant under \(\alpha\), the automorphisms \(\alpha_s\) commute with~\(\sigma_t^\omega\). So \(\gamma_t=\alpha_{-t}\circ\sigma_t^\omega\) is a flow on~\(A\), and \(\beta_t=\gamma_t\otimes\sigma_t^\varphi\) is a flow on~\(A\vnt Q\).
+
+\ref{c1} Clearly \(\pi(A\otimes1)\subseteq N^c\). Let \(\widetilde A=A\rtimes_\gamma\RR\). We show that there is a normal injective homomorphism \(j\) of \(M\) into \(\widetilde A\vnt\core\) with
+\begin{equation}\label{e:j}
+j(\pi(x\otimes y))=\pi(x)\otimes\pi(y),\qquad j(\lambda(s))=\lambda(s)\otimes\lambda(s)\qquad(x\in A,\ y\in Q,\ s\in\RR).
+\end{equation}
+Let \(A\) and \(Q\) act on the Hilbert spaces \(K\) and \(L\), and let \(v\) be a strongly continuous unitary representation of \(\RR\) on \(L\) with \(\sigma_t^\varphi(y)=v_tyv_t^*\). Let \(W\) be the unitary operator on \(L^2(\RR^2,K\otimes L)\) with
+\[
+(W\xi)(r,r')=(1\otimes v_{r-r'})\,\xi(r,r'-r).
+\]
+If \(M\) acts on the first variable, then \(W(\pi(x\otimes y)\otimes1)W^*\) multiplies a function by \(\gamma_{-r}(x)\otimes v_{r-r'}\sigma_{-r}^\varphi(y)v_{r-r'}^*=\gamma_{-r}(x)\otimes\sigma_{-r'}^\varphi(y)\), and \(W(\lambda(s)\otimes1)W^*\) translates both variables by~\(s\). So
+\(j(m)=W(m\otimes1)W^*\) satisfies~\eqref{e:j}.
+
+Let \(\theta\) be the dual action of \(\RR\) on~\(\core\). The automorphisms \(\hat\gamma_t\otimes\theta_{-t}\) fix the elements in \eqref{e:j}, and so they fix all elements of~\(j(M)\). Now let \(m\in N^c\). Then \(j(m)\) commutes with \(1\otimes\pi(N)\), and by the commutation theorem for tensor products
+it belongs to \(\widetilde A\vnt(\pi(N)'\cap\core)=\widetilde A\otimes1\). So \(j(m)=a\otimes1\), and \(\hat\gamma_t(a)=a\) for all~\(t\). Hence \(a=\pi(x)\) with \(x\in A\), and \(j(m)=\pi(x)\otimes1=j(\pi(x\otimes1))\). So \(m=\pi(x\otimes1)\).
+
+\ref{c2} Let \(\chi=\omega\otimes\varphi\). We have \(\chi\circ\beta_s=\chi\) for all~\(s\). So by \eqref{e:dualweight} the dual weight \(\hat\chi\) satisfies \(\sigma_t^{\hat\chi}(\pi(y))=\pi(\sigma_t^\chi(y))\) and \(\sigma_t^{\hat\chi}(\lambda(s))=\lambda(s)\). By \eqref{e:change} there is a \(\psi\in P(M)\) with
+\(\sigma_t^\psi(m)=\lambda(-t)\sigma_t^{\hat\chi}(m)\lambda(t)\). It fixes the \(\lambda(s)\), and
+\[
+\sigma_t^\psi(\pi(y))=\pi\bigl(\beta_{-t}(\sigma_t^\chi(y))\bigr)=\pi\bigl((\alpha_t\otimes\id)(\sigma_{-t}^\chi(\sigma_t^\chi(y)))\bigr)=\pi\bigl((\alpha_t\otimes\id)(y)\bigr).
+\]
+
+\ref{c3} By \ref{c2} \(\sigma^\psi\) is trivial on \(N=\pi(1\otimes N)\). So for the trace \(\tau\) of \(N\) with \(\tau(1)=1\) there is a \(T\in P(M,N)\) with \(\tau\circ T=\psi\), and \(\sigma^T\) is the restriction of \(\sigma^\psi\) to~\(N^c\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let \(A_1=A\vnt B(L^2(\RR))\) and \(\alpha_t^1=\alpha_t\otimes\Ad\rho_t\). By the duality theorem this flow is isomorphic to a dual action, and every dual weight is invariant under the dual action. So there is an \(\omega\in P(A_1)\) that is invariant under~\(\alpha^1\). Proposition~\ref{p:construction} gives an algebra \(M_1\) that contains
+\(N\) and a weight \(\psi_1\in P(M_1)\). We identify \(N'\cap M_1\) with \(A_1\). Then \(\sigma^{\psi_1}\) is trivial on \(N\), and it is \(\alpha^1\) on~\(A_1\).
+
+The unitary elements \(1\otimes\rho_t^*\) of \(A_1\) form a one-parameter group, and they are fixed by \(\sigma^{\psi_1}\). So by \eqref{e:change} there is a \(\psi_2\in P(M_1)\) with \(\sigma_t^{\psi_2}(x)=(1\otimes\rho_t^*)\,\sigma_t^{\psi_1}(x)\,(1\otimes\rho_t)\). It is trivial on \(N\), and
+\begin{equation}\label{e:psi2}
+\sigma_t^{\psi_2}(x)=(\alpha_t\otimes\id)(x)\qquad(x\in A_1).
+\end{equation}
+The algebra \(D=1\otimes B(L^2(\RR))\) is a factor of type \(\mathrm I\) in \(A_1\subseteq M_1\). Let \(M=D'\cap M_1\). Then \(M_1\) is generated by \(M\) and \(D\) and is isomorphic to \(M\vnt D\). The algebra \(M\) contains \(N\), and \(N'\cap M=A_1\cap D'=A\otimes1\).
+
+Let \(e\) be a minimal projection in~\(D\). By \eqref{e:psi2} it is fixed by~\(\sigma^{\psi_2}\). The map \(x\mapsto xe\) is an isomorphism of \(M\) onto \(eM_1e\). So \(\psi(x)=\psi_2(xe)\) defines a weight \(\psi\in P(M)\), and since \(\sigma^{\psi_2}\) fixes \(D\) and maps \(M\) onto itself, \(\sigma^\psi\) is the
+restriction of~\(\sigma^{\psi_2}\). It is trivial on~\(N\). So there is a \(T\in P(M,N)\) with \(\tau\circ T=\psi\) for the trace \(\tau\) of \(N\) with \(\tau(1)=1\), and by \eqref{e:psi2} \(\sigma_t^T(x\otimes1)=\alpha_t(x)\otimes1\) for \(x\in A\).
+
+\emph{The centre.} The centre of \(M\) is contained in \(N'\cap M=A\otimes1\), and so it is contained in the centre of \(A\otimes1\). It is fixed by~\(\sigma^\psi\), and so it consists of elements \(z\otimes1\) with \(\alpha_t(z)=z\) for all~\(t\). Conversely let \(z\) belong to the centre of \(A\), and let \(\alpha_t(z)=z\) for all~\(t\). Then \(z\otimes1\) belongs to
+the centre of \(A_1\), and it is fixed by \(\alpha^1\) and by~\(\sigma^\omega\). So in \(M_1=(A_1\vnt Q)\rtimes_\beta\RR\) the element \(\pi(z\otimes1\otimes1)\) commutes with \(\pi(A_1\vnt Q)\) and with the elements~\(\lambda(s)\). So it is central in~\(M_1\), and therefore also in~\(M\).
+
+\emph{Injectivity and preduals.} By \eqref{e:fixed} a crossed product with \(\RR\) is the algebra of the fixed points of a flow on the tensor product with \(B(L^2(\RR))\), and an invariant mean on \(\RR\) gives a projection of norm one onto this algebra. The tensor product of two injective von Neumann algebras is injective. So if \(A\) is injective, then
+\(M_1\) and \(eM_1e\cong M\) are injective. If \(A\) has a separable predual, then so have \(M_1\) and~\(M\).
+\end{proof}
+
+\emph{The simplest example.} Let \(A=L^\infty(\RR)\) and \(\alpha_t(f)(p)=f(p+t)\). The integral with respect to the Lebesgue measure is an invariant weight, and its modular automorphism group is trivial. So we can use Proposition~\ref{p:construction}. Here \(\beta_t\) is the flow \(\beta_t(f)(p)=\sigma_t^\varphi(f(p-t))\) on \(L^\infty(\RR)\vnt Q=L^\infty(\RR,Q)\). The automorphism
+that carries \(f\) to the function \(p\mapsto\sigma_{-p}^\varphi(f(p))\) changes \(\beta\) into the flow of the translations of~\(\RR\). The crossed product of \(L^\infty(\RR)\) with the translations is \(B(L^2(\RR))\). So \(M\) is isomorphic to \(B(L^2(\RR))\vnt Q\). As we saw in Remark~\ref{r:popa}, \(Q\) is of type \(\mathrm{III}\) and the factor \(\core\) is of type~\(\mathrm{II}_\infty\). So \(Q\) is of type \(\mathrm{III}_1\) \cite[Corollary~9.7]{Tak73}. The
+elements \(e_s(p)=e^{isp}\) of \(N^c=L^\infty(\RR)\) satisfy \(\sigma_t^T(e_s)=e^{ist}e_s\). For \(s\in\RR\) the operator valued weight \(T_s(x)=T(e_s^*xe_s)\) belongs to \(P(M,N)\), because \(e_s\in N^c\), and by~\eqref{e:connes}
+\[
+[DT_s:DT]_t=e_s\,\sigma_t^T(e_s^*)=e^{-ist} .
+\]
+So \(T_s=e^{-s}T\), and this is the equation~\eqref{e:scaling}.
+
+\section{Operator valued weights with the same modular group}\label{sec:same}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let \(T'\in P(M,N)\) and \(u_t=[DT':DT]_t\). By \eqref{e:cocycle} \(\sigma^{T'}=\sigma^T\) if and only if \(u_t\) commutes with \(\sigma_t^T(N^c)=N^c\) for all~\(t\), that is, if and only if \(u_t\in Z(N^c)\) for all~\(t\). By \cite[Theorem~6.5]{Haa79b} \(T'\mapsto([DT':DT]_t)_t\) is a bijection of \(P(M,N)\) onto the set
+of all strongly continuous maps \(u\) of \(\RR\) into the unitary group of \(N^c\) with \(u_{s+t}=u_s\,\sigma_s^T(u_t)\). This proves the first statement.
+
+If \(F\) is trivial, then the maps \(u\) in the theorem are one-parameter groups. Now let \(F\) be nontrivial. The projections in \(Z(N^c)\) span a dense subspace. So there is a projection \(e\in Z(N^c)\) that is not fixed by~\(F\). Let \(w=1-2e\) and \(u_t=wF_t(w)\). The map \(u\) is strongly continuous, because the \(\sigma\)-weak and the strong
+topology agree on the unitary group. Since \(F_s(w)^2=1\), we have \(u_sF_s(u_t)=wF_{s+t}(w)=u_{s+t}\). If \(u\) were a
+one-parameter group, then we would have \(u_t=u_{t/2}^2=(wF_{t/2}(w))^2=1\), and hence \(F_t(w)=w\), for all~\(t\). This is not so.
+\end{proof}
+
+By \eqref{e:connes} the cocycle \(u_t=wF_t(w)\) belongs to the operator valued weight \(T'(x)=T(wxw)\). So if the modular flow is not trivial, then there are operator valued weights \(T\) and \(T'\) with the same modular automorphism group that arise from each other by an inner automorphism, but for which there is no positive self-adjoint operator
+\(h\), affiliated with \(Z(N^c)\) and fixed by the modular flow, with \(T'=T(h\,\cdot\,)\).
+
+\begin{remark}\label{r:positive}
+The condition that \(h\) is fixed by the modular flow cannot be omitted here, if for bounded \(h\) one reads \(T(h\,\cdot\,)\) as the map \(x\mapsto T(h^{1/2}xh^{1/2})\). We take the simplest example, with \(N^c=L^\infty(\RR)\) and \(\sigma_t^T(f)(p)=f(p+t)\). Let \(w(p)\) be the sign of \(p\), let \(k(p)=\tanh(\pi p/2)\), and let
+\(h=k^2\). Then \(u_t=w\,\sigma_t^T(w)\) is not a one-parameter group. But for every weight \(\psi=\chi\circ T\) with \(\chi\in P(N)\) we have
+\[
+\psi(wxw)=\psi(h^{1/2}xh^{1/2})\qquad(x\in M_+).
+\]
+For the proof we use \cite[Lemma~3.3]{Haa79a} with \(a^*\) in place of~\(a\): if \(a\in M\) and \(t\mapsto\sigma_t^\psi(a)\) has a bounded \(\sigma\)-weakly continuous extension to the strip \(0\le\operatorname{Im}t\le\frac12\) that is analytic in the interior and whose value at \(\frac i2\) has norm at most \(1\), then \(\psi(a^*xa)\le\psi(x)\) for all \(x\in M_+\). We can take
+\(a=k\), because \(|k(p+\frac i2)|=1\) for \(p\in\RR\). So \(\psi(kxk)\le\psi(x)\). We can also take \(a=q_n/k\) with \(q_n(p)=p/(p+\frac in)\), because \(|q_n(p+\frac i2)|\le1\). If we apply this to \(kxk\) in place of \(x\), we get \(\psi(q_n^*xq_n)\le\psi(kxk)\). Since \(q_n\to1\) strongly and \(\psi\) is lower semicontinuous, it follows that
+\(\psi(x)\le\psi(kxk)\). So \(\psi(kxk)=\psi(x)\) for all \(x\in M_+\). We replace \(x\) by \(wxw\) and use that \(kw=h^{1/2}\). By \cite[Lemmas~2.6 and~4.8]{Haa79a} it follows that \(T(wxw)=T(h^{1/2}xh^{1/2})\) for \(x\in M_+\).
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{MT26}
+Claude Opus 5.6 (Anthropic) at effort max, \emph{Modular theory and noncommutative integration}, second book of the reference \emph{Operator algebras}, December 2026,
+\url{https://github.com/KokunoYumeto/operator-algebras-reference}.
+
+\bibitem{CD75}
+F. Combes and C. Delaroche, \emph{Groupe modulaire d'une esp\'erance conditionnelle dans une alg\`ebre de von Neumann}, Bull. Soc. Math. France \textbf{103} (1975), 385--426,
+\href{https://doi.org/10.24033/bsmf.1808}{doi:10.24033/bsmf.1808}.
+
+\bibitem{Con73}
+A. Connes, \emph{Une classification des facteurs de type \(\mathrm{III}\)}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{6} (1973), no.~2, 133--252,
+\href{https://doi.org/10.24033/asens.1247}{doi:10.24033/asens.1247}.
+
+\bibitem{Haa78a}
+U. Haagerup, \emph{On the dual weights for crossed products of von Neumann algebras. I. Removing separability conditions}, Math. Scand. \textbf{43} (1978), no.~1, 99--118,
+\href{https://doi.org/10.7146/math.scand.a-11768}{doi:10.7146/math.scand.a-11768}.
+
+\bibitem{Haa79a}
+U. Haagerup, \emph{Operator valued weights in von Neumann algebras, I}, J. Funct. Anal. \textbf{32} (1979), no.~2, 175--206,
+\href{https://doi.org/10.1016/0022-1236(79)90053-3}{doi:10.1016/0022-1236(79)90053-3}.
+
+\bibitem{Haa79b}
+U. Haagerup, \emph{Operator valued weights in von Neumann algebras, II}, J. Funct. Anal. \textbf{33} (1979), no.~3, 339--361,
+\href{https://doi.org/10.1016/0022-1236(79)90072-7}{doi:10.1016/0022-1236(79)90072-7}.
+
+\bibitem{HS55}
+E. Hewitt and L. J. Savage, \emph{Symmetric measures on Cartesian products}, Trans. Amer. Math. Soc. \textbf{80} (1955), no.~2, 470--501,
+\href{https://doi.org/10.1090/S0002-9947-1955-0076206-8}{doi:10.1090/S0002-9947-1955-0076206-8}.
+
+\bibitem{IK91}
+R. Ichihara and S. Kawakami, \emph{Radon--Nikodym derivative for operator valued weights}, Bull. Nara Univ. Educ. Nat. Sci. \textbf{40} (1991), no.~2, 1--7,
+\url{https://nara-edu.repo.nii.ac.jp/records/12458}.
+
+\bibitem{PT73}
+G. K. Pedersen and M. Takesaki, \emph{The Radon--Nikodym theorem for von Neumann algebras}, Acta Math. \textbf{130} (1973), 53--87,
+\href{https://doi.org/10.1007/BF02392262}{doi:10.1007/BF02392262}.
+
+\bibitem{Pop21}
+S. Popa, \emph{On ergodic embeddings of factors}, Comm. Math. Phys. \textbf{384} (2021), no.~2, 971--996,
+\href{https://doi.org/10.1007/s00220-020-03865-3}{doi:10.1007/s00220-020-03865-3}; the number of the theorem is that of \href{https://arxiv.org/abs/1910.06923v3}{arXiv:1910.06923v3}.
+
+\bibitem{Tak73}
+M. Takesaki, \emph{Duality for crossed products and the structure of von Neumann algebras of type \(\mathrm{III}\)}, Acta Math. \textbf{131} (1973), 249--310,
+\href{https://doi.org/10.1007/BF02392041}{doi:10.1007/BF02392041}.
+
+\end{thebibliography}
+
+\end{document}
